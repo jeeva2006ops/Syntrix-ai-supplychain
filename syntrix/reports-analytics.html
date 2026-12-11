@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics | Syntrix</title>
+    <link rel="stylesheet" href="css/reports-analytics.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+    <div id="syntrix-menu-container"></div>
+<div class="app">
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <i data-lucide="chevron-right"></i>
+                <strong>Reports & Analytics</strong>
+            </div>
+            <div class="top-actions">
+                <div class="live-status">
+                    <span class="online-dot"></span> Live Analytics
+                </div>
+                <button class="icon-button" id="notificationBtn" title="Notifications">
+                    <i data-lucide="bell"></i><span class="notification-dot"></span>
+                </button>
+                <div class="profile">
+                    <div class="avatar">SA</div>
+                    <div><strong>System Admin</strong><small>Administrator</small></div>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <!-- PAGE INTRO -->
+            <div class="page-intro">
+                <div>
+                    <div class="eyebrow"><span></span> BUSINESS INTELLIGENCE CENTER</div>
+                    <h1>Reports <span>&</span> Analytics</h1>
+                    <p>Monitor performance, analyze disruptions and uncover actionable supply chain insights.</p>
+                </div>
+                <div class="intro-actions">
+                    <button class="btn btn-secondary" id="printBtn">
+                        <i data-lucide="printer"></i> Print
+                    </button>
+                    <button class="btn btn-primary" id="exportBtn">
+                        <i data-lucide="download"></i> Export Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- FILTER BAR -->
+            <div class="filter-bar">
+                <div class="filter-label">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Analytics Period</span>
+                </div>
+                <div class="filter-controls">
+                    <select id="periodFilter">
+                        <option value="7">Last 7 Days</option>
+                        <option value="30" selected>Last 30 Days</option>
+                        <option value="90">Last 90 Days</option>
+                    </select>
+                    <div class="last-updated">
+                        <span class="online-dot"></span>
+                        Updated just now
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI CARDS -->
+            <div class="section-heading">
+                <div>
+                    <h2>Performance Overview</h2>
+                    <p>Your supply chain at a glance</p>
+                </div>
+                <span class="section-tag">KEY METRICS</span>
+            </div>
+
+            <div class="kpi-grid">
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <div class="kpi-icon blue"><i data-lucide="package-check"></i></div>
+                        <span class="trend positive"><i data-lucide="trending-up"></i> +12.8%</span>
+                    </div>
+                    <p>Total Shipments</p>
+                    <h3 id="totalShipments">2,486</h3>
+                    <div class="kpi-bottom"><span>Compared to previous period</span></div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <div class="kpi-icon lime"><i data-lucide="badge-check"></i></div>
+                        <span class="trend positive"><i data-lucide="trending-up"></i> +3.2%</span>
+                    </div>
+                    <p>On-Time Delivery</p>
+                    <h3 id="onTime">94.6<span class="unit">%</span></h3>
+                    <div class="progress-track"><div class="progress-fill lime-fill" style="width:94.6%"></div></div>
+                    <div class="kpi-bottom"><span>Delivery success rate</span></div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <div class="kpi-icon purple"><i data-lucide="shield-alert"></i></div>
+                        <span class="trend negative"><i data-lucide="trending-down"></i> -2.4%</span>
+                    </div>
+                    <p>Disruption Rate</p>
+                    <h3 id="disruptionRate">5.4<span class="unit">%</span></h3>
+                    <div class="progress-track"><div class="progress-fill purple-fill" style="width:5.4%"></div></div>
+                    <div class="kpi-bottom"><span>Of total shipments</span></div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <div class="kpi-icon yellow"><i data-lucide="wallet"></i></div>
+                        <span class="trend positive"><i data-lucide="trending-down"></i> -8.5%</span>
+                    </div>
+                    <p>Estimated Cost</p>
+                    <h3 id="totalCost">₹24.8<span class="unit">L</span></h3>
+                    <div class="kpi-bottom"><span>Operational logistics cost</span></div>
+                </article>
+            </div>
+
+            <!-- CHART ROW -->
+            <div class="charts-grid">
+
+                <section class="panel shipment-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Shipment Performance</h3>
+                            <p>Shipment volume and delivery trends</p>
+                        </div>
+                        <span class="chart-legend">
+                            <span><i class="legend-dot blue-dot"></i> Shipments</span>
+                            <span><i class="legend-dot lime-dot"></i> Delivered</span>
+                        </span>
+                    </div>
+                    <div class="chart-summary">
+                        <strong id="chartShipmentTotal">2,486</strong>
+                        <span>Total shipments</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="shipmentChart"></canvas>
+                    </div>
+                </section>
+
+                <section class="panel delivery-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Delivery Distribution</h3>
+                            <p>Current shipment status</p>
+                        </div>
+                        <button class="more-btn" id="deliveryInfoBtn" title="Delivery information">
+                            <i data-lucide="info"></i>
+                        </button>
+                    </div>
+                    <div class="donut-area">
+                        <div class="donut-chart" id="deliveryDonut">
+                            <div class="donut-center">
+                                <strong>94.6%</strong>
+                                <span>On time</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="distribution-list">
+                        <div><span><i class="legend-dot lime-dot"></i> On Time</span><strong>94.6%</strong></div>
+                        <div><span><i class="legend-dot yellow-dot"></i> Delayed</span><strong>3.2%</strong></div>
+                        <div><span><i class="legend-dot red-dot"></i> Disrupted</span><strong>2.2%</strong></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- SECOND CHART ROW -->
+            <div class="charts-grid second-row">
+
+                <section class="panel risk-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Disruption Risk Analysis</h3>
+                            <p>Distribution of identified supply chain risks</p>
+                        </div>
+                        <span class="section-tag purple-tag">AI ANALYSIS</span>
+                    </div>
+                    <div class="risk-content">
+                        <div class="risk-item">
+                            <div class="risk-info"><span class="risk-bullet high"></span> High Risk <strong>12</strong></div>
+                            <div class="risk-track"><div class="risk-fill high-fill" style="width:20%"></div></div>
+                            <small>20%</small>
+                        </div>
+                        <div class="risk-item">
+                            <div class="risk-info"><span class="risk-bullet medium"></span> Medium Risk <strong>24</strong></div>
+                            <div class="risk-track"><div class="risk-fill medium-fill" style="width:40%"></div></div>
+                            <small>40%</small>
+                        </div>
+                        <div class="risk-item">
+                            <div class="risk-info"><span class="risk-bullet low"></span> Low Risk <strong>24</strong></div>
+                            <div class="risk-track"><div class="risk-fill low-fill" style="width:40%"></div></div>
+                            <small>40%</small>
+                        </div>
+                    </div>
+                    <div class="risk-insight">
+                        <i data-lucide="brain-circuit"></i>
+                        <div><strong>AI Risk Insight</strong><p>Medium-risk events represent the largest share of identified risks. Early intervention can help prevent escalation.</p></div>
+                    </div>
+                </section>
+
+                <section class="panel cost-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Financial Analytics</h3>
+                            <p>Operational cost breakdown</p>
+                        </div>
+                        <span class="section-tag">COST OVERVIEW</span>
+                    </div>
+                    <div class="cost-total">
+                        <span>Total Operational Cost</span>
+                        <strong>₹24,80,000</strong>
+                    </div>
+                    <div class="cost-breakdown">
+                        <div class="cost-row">
+                            <div class="cost-label"><span class="cost-square transport"></span> Transportation</div>
+                            <strong>₹12.4L</strong><small>50%</small>
+                        </div>
+                        <div class="cost-track"><div class="cost-fill transport-fill" style="width:50%"></div></div>
+                        <div class="cost-row">
+                            <div class="cost-label"><span class="cost-square storage"></span> Warehousing</div>
+                            <strong>₹6.2L</strong><small>25%</small>
+                        </div>
+                        <div class="cost-track"><div class="cost-fill storage-fill" style="width:25%"></div></div>
+                        <div class="cost-row">
+                            <div class="cost-label"><span class="cost-square handling"></span> Handling</div>
+                            <strong>₹3.72L</strong><small>15%</small>
+                        </div>
+                        <div class="cost-track"><div class="cost-fill handling-fill" style="width:15%"></div></div>
+                        <div class="cost-row">
+                            <div class="cost-label"><span class="cost-square other"></span> Other Expenses</div>
+                            <strong>₹2.48L</strong><small>10%</small>
+                        </div>
+                        <div class="cost-track"><div class="cost-fill other-fill" style="width:10%"></div></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- INSIGHTS -->
+            <section class="panel insights-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>AI-Generated Business Insights</h3>
+                        <p>Intelligent observations based on sample analytics data</p>
+                    </div>
+                    <span class="ai-badge"><i data-lucide="sparkles"></i> AI POWERED</span>
+                </div>
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <div class="insight-icon lime"><i data-lucide="trending-up"></i></div>
+                        <div><span class="insight-label">DELIVERY PERFORMANCE</span><h4>Strong delivery efficiency</h4><p>On-time delivery performance is currently 94.6%, indicating positive logistics efficiency.</p></div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-icon yellow"><i data-lucide="alert-triangle"></i></div>
+                        <div><span class="insight-label">RISK OBSERVATION</span><h4>Monitor medium-risk events</h4><p>Medium-risk events require attention before they develop into major disruptions.</p></div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-icon purple"><i data-lucide="wallet"></i></div>
+                        <div><span class="insight-label">COST OPTIMIZATION</span><h4>Review transportation costs</h4><p>Transportation represents 50% of operational spending. Route optimization may improve efficiency.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REPORT TABLE -->
+            <section class="panel reports-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Available Reports</h3>
+                        <p>Explore and export supply chain performance reports</p>
+                    </div>
+                    <button class="btn btn-secondary small-btn" id="generateBtn">
+                        <i data-lucide="file-plus-2"></i> Generate Report
+                    </button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>REPORT NAME</th>
+                                <th>CATEGORY</th>
+                                <th>GENERATED DATE</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportTable">
+                            <tr>
+                                <td><div class="report-name"><span class="file-icon blue"><i data-lucide="file-chart-column"></i></span><div><strong>Shipment Performance Report</strong><small>Delivery and shipment summary</small></div></div></td>
+                                <td>Logistics</td><td>09 Dec 2026</td><td><span class="status ready">Ready</span></td>
+                                <td><button class="table-action" data-report="Shipment Performance Report"><i data-lucide="download"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td><div class="report-name"><span class="file-icon purple"><i data-lucide="shield-check"></i></span><div><strong>Disruption Risk Report</strong><small>AI risk assessment summary</small></div></div></td>
+                                <td>Risk Analysis</td><td>09 Dec 2026</td><td><span class="status ready">Ready</span></td>
+                                <td><button class="table-action" data-report="Disruption Risk Report"><i data-lucide="download"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td><div class="report-name"><span class="file-icon yellow"><i data-lucide="wallet"></i></span><div><strong>Financial Cost Report</strong><small>Operational cost analysis</small></div></div></td>
+                                <td>Financial</td><td>08 Dec 2026</td><td><span class="status ready">Ready</span></td>
+                                <td><button class="table-action" data-report="Financial Cost Report"><i data-lucide="download"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td><div class="report-name"><span class="file-icon lime"><i data-lucide="truck"></i></span><div><strong>Supplier Performance Report</strong><small>Supplier reliability overview</small></div></div></td>
+                                <td>Suppliers</td><td>07 Dec 2026</td><td><span class="status ready">Ready</span></td>
+                                <td><button class="table-action" data-report="Supplier Performance Report"><i data-lucide="download"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <span>© 2026 Syntrix Intelligence Platform</span>
+                <span><span class="online-dot"></span> Analytics Engine Operational</span>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<div class="toast" id="toast"><i data-lucide="check-circle-2"></i><span id="toastMessage">Report exported successfully.</span></div>
+
+<script src="js/reports-analytics.js"></script>
+<script>
+    if (window.lucide) lucide.createIcons();
+</script>
+<script src="js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Intelligence | Syntrix</title>
+    <link rel="stylesheet" href="css/weather-intelligence.css">
+    <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+    <div id="syntrix-menu-container"></div>
+<div class="app-shell">
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+                <div class="breadcrumb">Intelligence <span>/</span> <strong>Weather Intelligence</strong></div>
+            </div>
+            <div class="topbar-right">
+                <div class="system-pill"><span></span> Weather Monitoring Active</div>
+                <button class="icon-button" id="notificationButton" aria-label="Notifications">♧<i></i></button>
+                <div class="profile">
+                    <div class="avatar">AD</div>
+                    <div class="profile-info"><strong>Admin User</strong><small>Administrator</small></div>
+                    <span class="profile-arrow">⌄</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-container">
+
+            <section class="page-heading">
+                <div>
+                    <div class="eyebrow"><span class="eyebrow-line"></span> ENVIRONMENTAL RISK INTELLIGENCE</div>
+                    <h1>Weather <span>Intelligence</span></h1>
+                    <p>Monitor weather conditions and identify environmental threats to your supply chain.</p>
+                </div>
+                <div class="heading-actions">
+                    <div class="last-updated"><span class="live-dot"></span><span id="lastUpdated">Sample data · Updated just now</span></div>
+                    <button class="primary-button" id="refreshButton"><span>⟳</span> Refresh Analysis</button>
+                </div>
+            </section>
+
+            <section class="weather-hero">
+                <div class="hero-main">
+                    <div class="hero-location"><span class="location-pin">⌖</span> CHENNAI, INDIA <span class="current-tag">DEMO LOCATION</span></div>
+                    <div class="current-weather">
+                        <div class="temperature-block">
+                            <div class="weather-icon-large">☀</div>
+                            <div><strong id="currentTemp">32°</strong><span>Partly Cloudy</span></div>
+                        </div>
+                        <div class="hero-description">
+                            <h2>Weather conditions at a glance.</h2>
+                            <p>Monitor environmental conditions that could affect transport operations and delivery schedules.</p>
+                        </div>
+                    </div>
+                    <div class="weather-details">
+                        <div><span>☂</span><small>Humidity</small><strong id="humidity">68%</strong></div>
+                        <div><span>↗</span><small>Wind speed</small><strong id="windSpeed">18 km/h</strong></div>
+                        <div><span>◉</span><small>Visibility</small><strong id="visibility">8 km</strong></div>
+                        <div><span>☔</span><small>Rain chance</small><strong id="rainChance">35%</strong></div>
+                    </div>
+                </div>
+                <div class="hero-side">
+                    <div class="hero-side-label">ENVIRONMENTAL RISK SCORE</div>
+                    <div class="risk-gauge">
+                        <svg viewBox="0 0 180 110" role="img" aria-label="Weather risk score gauge">
+                            <path d="M 20 95 A 70 70 0 0 1 160 95" class="gauge-track"/>
+                            <path d="M 20 95 A 70 70 0 0 1 160 95" class="gauge-value" id="gaugeValue"/>
+                        </svg>
+                        <div class="gauge-number"><strong id="weatherRiskScore">64</strong><span>/ 100</span></div>
+                    </div>
+                    <span class="risk-status" id="weatherRiskStatus">MODERATE RISK</span>
+                    <p>Weather-related exposure across monitored sample routes.</p>
+                    <div class="risk-scale"><span>LOW</span><span>MODERATE</span><span>HIGH</span></div>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-top"><span>Monitored Locations</span><span class="stat-icon blue">⌖</span></div>
+                    <div class="stat-value" id="locationsCount">24</div>
+                    <div class="stat-foot"><span class="trend blue-text">● Active</span><span>across key routes</span></div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>Weather Alerts</span><span class="stat-icon yellow">⚠</span></div>
+                    <div class="stat-value" id="alertsCount">07</div>
+                    <div class="stat-foot"><span class="trend yellow-text">Attention required</span></div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>High-Risk Routes</span><span class="stat-icon red">⌁</span></div>
+                    <div class="stat-value" id="highRiskRoutes">04</div>
+                    <div class="stat-foot"><span class="trend red-text">↑ Weather exposure</span></div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>Affected Shipments</span><span class="stat-icon purple">▤</span></div>
+                    <div class="stat-value" id="affectedShipments">12</div>
+                    <div class="stat-foot"><span class="trend purple-text">Under monitoring</span></div>
+                </article>
+            </section>
+
+            <section class="main-grid">
+                <article class="panel radar-panel">
+                    <div class="panel-heading">
+                        <div><h3>Weather Monitoring Radar</h3><p>Illustrative monitoring view of sample risk zones</p></div>
+                        <span class="radar-live"><i></i> MONITORING</span>
+                    </div>
+                    <div class="radar-stage">
+                        <div class="radar-grid-lines"></div>
+                        <div class="radar-circle circle-one"></div>
+                        <div class="radar-circle circle-two"></div>
+                        <div class="radar-circle circle-three"></div>
+                        <div class="radar-cross horizontal"></div>
+                        <div class="radar-cross vertical"></div>
+                        <div class="radar-sweep"></div>
+                        <div class="radar-center"><span>⌖</span></div>
+                        <div class="radar-point radar-point-one"><i></i><span>Chennai</span></div>
+                        <div class="radar-point radar-point-two"><i></i><span>Singapore</span></div>
+                        <div class="radar-point radar-point-three"><i></i><span>Mumbai</span></div>
+                        <div class="radar-point radar-point-four"><i></i><span>Colombo</span></div>
+                        <div class="radar-legend"><span><i class="legend-safe"></i>Low</span><span><i class="legend-watch"></i>Moderate</span><span><i class="legend-danger"></i>High</span></div>
+                    </div>
+                    <div class="radar-footer"><span><i></i> Sample monitoring zones</span><span>Not a live satellite radar</span></div>
+                </article>
+
+                <article class="panel forecast-panel">
+                    <div class="panel-heading">
+                        <div><h3>5-Day Weather Forecast</h3><p>Illustrative forecast for Chennai</p></div>
+                        <span class="forecast-location">⌖ Chennai</span>
+                    </div>
+                    <div class="forecast-list" id="forecastList">
+                        <div class="forecast-row"><span>Today</span><span class="forecast-symbol sunny">☀</span><span>Partly cloudy</span><strong>32° / 26°</strong></div>
+                        <div class="forecast-row"><span>Wed</span><span class="forecast-symbol rainy">☂</span><span>Light rain</span><strong>30° / 25°</strong></div>
+                        <div class="forecast-row"><span>Thu</span><span class="forecast-symbol stormy">ϟ</span><span>Thunderstorms</span><strong>29° / 24°</strong></div>
+                        <div class="forecast-row"><span>Fri</span><span class="forecast-symbol cloudy">☁</span><span>Cloudy</span><strong>31° / 25°</strong></div>
+                        <div class="forecast-row"><span>Sat</span><span class="forecast-symbol sunny">☀</span><span>Mostly sunny</span><strong>33° / 26°</strong></div>
+                    </div>
+                    <div class="forecast-note"><span>i</span> Forecast values are sample data, not a live forecast.</div>
+                </article>
+            </section>
+
+            <section class="risk-section">
+                <div class="section-title">
+                    <div><h3>Weather Risk Assessment</h3><p>Environmental factors that may influence logistics operations</p></div>
+                    <span class="section-tag">RISK FACTORS</span>
+                </div>
+                <div class="risk-factor-grid">
+                    <article class="risk-factor-card">
+                        <div class="factor-top"><span class="factor-icon rain-icon">☂</span><span class="factor-state high-state">HIGH</span></div>
+                        <h4>Heavy Rainfall</h4>
+                        <p>Possible flooding and slower road transportation.</p>
+                        <div class="factor-bottom"><span>Risk intensity</span><strong>82%</strong></div>
+                        <div class="factor-progress"><i style="width:82%"></i></div>
+                    </article>
+                    <article class="risk-factor-card">
+                        <div class="factor-top"><span class="factor-icon storm-icon">ϟ</span><span class="factor-state medium-state">MEDIUM</span></div>
+                        <h4>Storm Activity</h4>
+                        <p>Potential port, air and maritime transport delays.</p>
+                        <div class="factor-bottom"><span>Risk intensity</span><strong>64%</strong></div>
+                        <div class="factor-progress"><i style="width:64%"></i></div>
+                    </article>
+                    <article class="risk-factor-card">
+                        <div class="factor-top"><span class="factor-icon wind-icon">≋</span><span class="factor-state medium-state">MEDIUM</span></div>
+                        <h4>Strong Winds</h4>
+                        <p>May affect cargo handling and shipping schedules.</p>
+                        <div class="factor-bottom"><span>Risk intensity</span><strong>51%</strong></div>
+                        <div class="factor-progress"><i style="width:51%"></i></div>
+                    </article>
+                    <article class="risk-factor-card">
+                        <div class="factor-top"><span class="factor-icon heat-icon">♨</span><span class="factor-state low-state">LOW</span></div>
+                        <h4>Extreme Heat</h4>
+                        <p>Possible impact on temperature-sensitive products.</p>
+                        <div class="factor-bottom"><span>Risk intensity</span><strong>28%</strong></div>
+                        <div class="factor-progress"><i style="width:28%"></i></div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="panel shipments-panel">
+                <div class="panel-heading shipment-heading">
+                    <div><h3>Weather-Affected Shipments</h3><p>Sample shipments with potential weather exposure</p></div>
+                    <div class="table-controls">
+                        <input type="search" id="shipmentSearch" placeholder="Search shipment..." aria-label="Search shipments">
+                        <select id="shipmentRiskFilter" aria-label="Filter shipment risk">
+                            <option value="all">All risk levels</option>
+                            <option value="High">High risk</option>
+                            <option value="Medium">Medium risk</option>
+                            <option value="Low">Low risk</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>SHIPMENT ID</th>
+                                <th>ROUTE</th>
+                                <th>WEATHER CONDITION</th>
+                                <th>RISK LEVEL</th>
+                                <th>EST. DELAY</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="shipmentTableBody"></tbody>
+                    </table>
+                    <div class="empty-state" id="emptyState" hidden>No matching shipments found.</div>
+                </div>
+                <div class="table-footer"><span id="shipmentCount">Showing 4 shipments</span><span>Sample logistics data <i></i></span></div>
+            </section>
+
+            <section class="bottom-grid">
+                <article class="panel alerts-panel">
+                    <div class="panel-heading">
+                        <div><h3>Weather Alerts</h3><p>Important environmental warnings</p></div>
+                        <span class="alert-count">03 ACTIVE</span>
+                    </div>
+                    <div class="alert-list">
+                        <div class="alert-item critical-alert">
+                            <span class="alert-icon">ϟ</span>
+                            <div><strong>Heavy rainfall warning</strong><small>Chennai coastal route · High severity</small><span class="alert-time">Sample alert · 20 min ago</span></div>
+                            <span class="alert-severity">HIGH</span>
+                        </div>
+                        <div class="alert-item warning-alert">
+                            <span class="alert-icon">≋</span>
+                            <div><strong>Strong wind conditions</strong><small>Singapore shipping corridor · Medium severity</small><span class="alert-time">Sample alert · 1 hour ago</span></div>
+                            <span class="alert-severity">MEDIUM</span>
+                        </div>
+                        <div class="alert-item info-alert">
+                            <span class="alert-icon">☂</span>
+                            <div><strong>Moderate rainfall expected</strong><small>Mumbai transport route · Medium severity</small><span class="alert-time">Sample alert · 2 hours ago</span></div>
+                            <span class="alert-severity">MEDIUM</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ai-advice-panel">
+                    <div class="advice-top"><span class="advice-icon">✳</span><span>WEATHER INTELLIGENCE ENGINE</span></div>
+                    <h3>AI Preventive Recommendations</h3>
+                    <p>Suggested actions based on the sample weather-risk signals.</p>
+                    <div class="advice-list">
+                        <div><span>01</span><p>Review alternative routes for shipments exposed to heavy rainfall.</p></div>
+                        <div><span>02</span><p>Notify logistics partners about possible weather-related delays.</p></div>
+                        <div><span>03</span><p>Check temperature-sensitive inventory during extreme heat conditions.</p></div>
+                    </div>
+                    <button class="advice-button" id="viewRecommendations">View recommendations <span>↗</span></button>
+                </article>
+            </section>
+
+            <footer class="page-footer">
+                <span>© 2026 Syntrix Intelligence Platform</span>
+                <span><i></i> Weather intelligence interface · Demonstration data</span>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<div class="toast" id="toast"><span>✓</span><p id="toastMessage">Analysis refreshed</p></div>
+
+<div class="modal-backdrop" id="shipmentModal">
+    <div class="modal">
+        <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+        <div class="modal-icon">☼</div>
+        <div class="eyebrow">WEATHER EXPOSURE ANALYSIS</div>
+        <h2 id="modalTitle">Shipment details</h2>
+        <p id="modalDescription"></p>
+        <div class="modal-info" id="modalInfo"></div>
+        <button class="primary-button modal-done" id="modalDone">Close details</button>
+    </div>
+</div>
+
+<script src="js/weather-intelligence.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>

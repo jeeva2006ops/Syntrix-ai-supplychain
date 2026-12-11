@@ -1,0 +1,761 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings & User Profile | Syntrix</title>
+
+    <link rel="stylesheet" href="css/settings-user-profile.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div id="syntrix-menu-container"></div>
+<div class="app-layout">
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <i data-lucide="chevron-right"></i>
+                <strong>Settings & User Profile</strong>
+            </div>
+
+            <div class="topbar-right">
+                <div class="system-indicator">
+                    <span class="status-dot"></span>
+                    AI System Online
+                </div>
+
+                <button class="icon-button" id="topNotificationBtn"
+                        aria-label="Notifications">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="top-avatar">JD</div>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <div class="page-container">
+
+            <section class="page-heading">
+                <div>
+                    <div class="eyebrow">
+                        <i data-lucide="sliders-horizontal"></i>
+                        ACCOUNT CONTROL CENTER
+                    </div>
+                    <h1>Settings & <span>User Profile</span></h1>
+                    <p>Manage your account, security, preferences and workspace settings.</p>
+                </div>
+
+                <div class="heading-actions">
+                    <span class="account-status">
+                        <span class="status-dot"></span>
+                        Account Active
+                    </span>
+                    <button class="btn btn-primary" id="saveAllBtn">
+                        <i data-lucide="save"></i>
+                        Save Changes
+                    </button>
+                </div>
+            </section>
+
+            <!-- PROFILE SUMMARY -->
+            <section class="profile-banner">
+                <div class="profile-banner-left">
+                    <div class="large-avatar" id="profileAvatar">JD</div>
+                    <div class="profile-banner-info">
+                        <div class="profile-name-line">
+                            <h2 id="bannerName">John Doe</h2>
+                            <span class="verified-badge">
+                                <i data-lucide="badge-check"></i>
+                                Verified
+                            </span>
+                        </div>
+                        <p id="bannerEmail">john.doe@syntrix.com</p>
+                        <div class="profile-meta">
+                            <span><i data-lucide="briefcase-business"></i> Administrator</span>
+                            <span><i data-lucide="building-2"></i> Operations</span>
+                            <span><i data-lucide="calendar-days"></i> Member since 2025</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-banner-right">
+                    <div class="profile-completion">
+                        <div class="completion-top">
+                            <span>Profile completion</span>
+                            <strong>85%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <small>Your account is almost complete.</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS LAYOUT -->
+            <div class="settings-layout">
+
+                <!-- SETTINGS NAVIGATION -->
+                <aside class="settings-menu">
+                    <div class="menu-heading">ACCOUNT SETTINGS</div>
+
+                    <button class="settings-tab active" data-tab="profile">
+                        <i data-lucide="user-round"></i>
+                        <span>
+                            <strong>Personal Information</strong>
+                            <small>Profile and contact details</small>
+                        </span>
+                        <i data-lucide="chevron-right" class="menu-arrow"></i>
+                    </button>
+
+                    <button class="settings-tab" data-tab="security">
+                        <i data-lucide="shield-check"></i>
+                        <span>
+                            <strong>Security</strong>
+                            <small>Password and protection</small>
+                        </span>
+                        <i data-lucide="chevron-right" class="menu-arrow"></i>
+                    </button>
+
+                    <button class="settings-tab" data-tab="preferences">
+                        <i data-lucide="sliders-horizontal"></i>
+                        <span>
+                            <strong>Preferences</strong>
+                            <small>Appearance and display</small>
+                        </span>
+                        <i data-lucide="chevron-right" class="menu-arrow"></i>
+                    </button>
+
+                    <button class="settings-tab" data-tab="notifications">
+                        <i data-lucide="bell-ring"></i>
+                        <span>
+                            <strong>Notifications</strong>
+                            <small>Alerts and communication</small>
+                        </span>
+                        <i data-lucide="chevron-right" class="menu-arrow"></i>
+                    </button>
+
+                    <button class="settings-tab" data-tab="privacy">
+                        <i data-lucide="lock-keyhole"></i>
+                        <span>
+                            <strong>Privacy</strong>
+                            <small>Data and account privacy</small>
+                        </span>
+                        <i data-lucide="chevron-right" class="menu-arrow"></i>
+                    </button>
+
+                    <div class="menu-divider"></div>
+
+                    <div class="help-card">
+                        <div class="help-icon">
+                            <i data-lucide="headset"></i>
+                        </div>
+                        <strong>Need assistance?</strong>
+                        <p>Contact your workspace administrator for account support.</p>
+                        <span class="help-label">SYNTRIX SUPPORT</span>
+                    </div>
+                </aside>
+
+                <!-- SETTINGS PANELS -->
+                <section class="settings-content">
+
+                    <!-- PROFILE TAB -->
+                    <div class="tab-panel active" id="profilePanel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Personal Information</h3>
+                                <p>Update your personal details and profile information.</p>
+                            </div>
+                            <span class="panel-icon blue">
+                                <i data-lucide="user-round"></i>
+                            </span>
+                        </div>
+
+                        <div class="avatar-edit-section">
+                            <div class="edit-avatar" id="editAvatar">JD</div>
+                            <div class="avatar-edit-info">
+                                <strong>Profile Picture</strong>
+                                <p>Upload an image to personalize your account.</p>
+                                <div class="avatar-actions">
+                                    <label for="avatarUpload" class="btn btn-outline small-btn">
+                                        <i data-lucide="upload"></i>
+                                        Upload Photo
+                                    </label>
+                                    <input type="file" id="avatarUpload"
+                                           accept="image/*" hidden>
+                                    <button class="text-button" id="removeAvatarBtn">
+                                        Remove
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <div class="section-title">
+                            <h4>Basic Information</h4>
+                            <span>Required fields are marked with *</span>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" value="John"
+                                       placeholder="Enter first name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" value="Doe"
+                                       placeholder="Enter last name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <div class="input-with-icon">
+                                    <i data-lucide="mail"></i>
+                                    <input type="email" id="email"
+                                           value="john.doe@syntrix.com">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <div class="input-with-icon">
+                                    <i data-lucide="phone"></i>
+                                    <input type="tel" id="phone"
+                                           value="+91 98765 43210">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="jobTitle">Job Title</label>
+                                <input type="text" id="jobTitle"
+                                       value="System Administrator">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="department">Department</label>
+                                <select id="department">
+                                    <option>Operations</option>
+                                    <option>Supply Chain</option>
+                                    <option>Logistics</option>
+                                    <option>Procurement</option>
+                                    <option>Technology</option>
+                                    <option>Management</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="bio">About Me</label>
+                                <textarea id="bio" rows="3"
+                                          placeholder="Write a short description about yourself...">Managing supply chain operations and monitoring business intelligence through Syntrix.</textarea>
+                                <small class="field-hint">Briefly describe your role and responsibilities.</small>
+                            </div>
+                        </div>
+
+                        <div class="panel-footer">
+                            <span class="last-updated">
+                                <i data-lucide="info"></i>
+                                Keep your profile information up to date.
+                            </span>
+                            <button class="btn btn-primary save-tab-btn">
+                                <i data-lucide="save"></i>
+                                Save Profile
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SECURITY TAB -->
+                    <div class="tab-panel" id="securityPanel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Security Settings</h3>
+                                <p>Protect your account and manage access security.</p>
+                            </div>
+                            <span class="panel-icon green">
+                                <i data-lucide="shield-check"></i>
+                            </span>
+                        </div>
+
+                        <div class="security-status-card">
+                            <div class="security-status-icon">
+                                <i data-lucide="shield-check"></i>
+                            </div>
+                            <div>
+                                <strong>Your account is protected</strong>
+                                <p>Review your security settings to keep your account safe.</p>
+                            </div>
+                            <span class="status-pill">SECURE</span>
+                        </div>
+
+                        <div class="section-title">
+                            <h4>Change Password</h4>
+                            <span>Choose a strong password</span>
+                        </div>
+
+                        <form id="passwordForm">
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label for="currentPassword">Current Password</label>
+                                    <div class="password-input">
+                                        <input type="password" id="currentPassword"
+                                               placeholder="Enter current password">
+                                        <button type="button" class="password-toggle"
+                                                data-target="currentPassword"
+                                                aria-label="Show password">
+                                            <i data-lucide="eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="newPassword">New Password</label>
+                                    <div class="password-input">
+                                        <input type="password" id="newPassword"
+                                               placeholder="Enter new password">
+                                        <button type="button" class="password-toggle"
+                                                data-target="newPassword"
+                                                aria-label="Show password">
+                                            <i data-lucide="eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="confirmPassword">Confirm Password</label>
+                                    <div class="password-input">
+                                        <input type="password" id="confirmPassword"
+                                               placeholder="Confirm new password">
+                                        <button type="button" class="password-toggle"
+                                                data-target="confirmPassword"
+                                                aria-label="Show password">
+                                            <i data-lucide="eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="password-rules">
+                                <strong>Password requirements</strong>
+                                <span><i data-lucide="check-circle-2"></i> At least 8 characters</span>
+                                <span><i data-lucide="check-circle-2"></i> Include uppercase and lowercase letters</span>
+                                <span><i data-lucide="check-circle-2"></i> Include at least one number</span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">
+                                <i data-lucide="key-round"></i>
+                                Update Password
+                            </button>
+                        </form>
+
+                        <div class="form-divider"></div>
+
+                        <div class="section-title">
+                            <h4>Two-Factor Authentication</h4>
+                            <span>Additional account protection</span>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-row-info">
+                                <strong>Enable Two-Factor Authentication</strong>
+                                <p>Add an extra layer of protection to your account.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="twoFactorToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <div class="section-title">
+                            <h4>Session Management</h4>
+                        </div>
+
+                        <div class="session-card">
+                            <div class="session-device">
+                                <i data-lucide="monitor"></i>
+                            </div>
+                            <div class="session-info">
+                                <strong>Windows Desktop · Current Session</strong>
+                                <p>Chrome Browser · Current device</p>
+                            </div>
+                            <span class="current-session">ACTIVE NOW</span>
+                        </div>
+                    </div>
+
+                    <!-- PREFERENCES TAB -->
+                    <div class="tab-panel" id="preferencesPanel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Workspace Preferences</h3>
+                                <p>Customize how Syntrix looks and works for you.</p>
+                            </div>
+                            <span class="panel-icon purple">
+                                <i data-lucide="sliders-horizontal"></i>
+                            </span>
+                        </div>
+
+                        <div class="section-title">
+                            <h4>Appearance</h4>
+                            <span>Customize your dashboard</span>
+                        </div>
+
+                        <div class="theme-options">
+                            <label class="theme-option selected">
+                                <input type="radio" name="theme" value="dark" checked>
+                                <div class="theme-preview dark-preview">
+                                    <div class="preview-sidebar"></div>
+                                    <div class="preview-content">
+                                        <span></span><span></span><span></span>
+                                    </div>
+                                </div>
+                                <strong>Dark Mode</strong>
+                                <small>Recommended</small>
+                            </label>
+
+                            <label class="theme-option">
+                                <input type="radio" name="theme" value="light">
+                                <div class="theme-preview light-preview">
+                                    <div class="preview-sidebar"></div>
+                                    <div class="preview-content">
+                                        <span></span><span></span><span></span>
+                                    </div>
+                                </div>
+                                <strong>Light Mode</strong>
+                                <small>Bright interface</small>
+                            </label>
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <div class="section-title">
+                            <h4>Regional Settings</h4>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="language">Language</label>
+                                <select id="language">
+                                    <option value="English">English</option>
+                                    <option value="Tamil">Tamil</option>
+                                    <option value="Hindi">Hindi</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="timezone">Time Zone</label>
+                                <select id="timezone">
+                                    <option value="Asia/Kolkata">India Standard Time (IST)</option>
+                                    <option value="UTC">Coordinated Universal Time (UTC)</option>
+                                    <option value="Europe/London">London (GMT)</option>
+                                    <option value="America/New_York">New York (EST)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dateFormat">Date Format</label>
+                                <select id="dateFormat">
+                                    <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                                    <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                                    <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="currency">Currency</label>
+                                <select id="currency">
+                                    <option value="INR">INR - Indian Rupee</option>
+                                    <option value="USD">USD - US Dollar</option>
+                                    <option value="EUR">EUR - Euro</option>
+                                    <option value="GBP">GBP - British Pound</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <div class="section-title">
+                            <h4>Dashboard Display</h4>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-row-info">
+                                <strong>Compact Dashboard View</strong>
+                                <p>Display dashboard information in a compact layout.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="compactToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-row-info">
+                                <strong>Show AI Insights</strong>
+                                <p>Display AI-generated insights across your workspace.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="insightsToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="panel-footer">
+                            <span class="last-updated">Changes apply to your workspace preferences.</span>
+                            <button class="btn btn-primary save-tab-btn">
+                                <i data-lucide="save"></i>
+                                Save Preferences
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- NOTIFICATIONS TAB -->
+                    <div class="tab-panel" id="notificationsPanel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Notification Preferences</h3>
+                                <p>Choose which updates and alerts you want to receive.</p>
+                            </div>
+                            <span class="panel-icon yellow">
+                                <i data-lucide="bell-ring"></i>
+                            </span>
+                        </div>
+
+                        <div class="notification-info">
+                            <i data-lucide="info"></i>
+                            <span>Manage how Syntrix communicates important supply chain updates.</span>
+                        </div>
+
+                        <div class="section-title">
+                            <h4>Notification Channels</h4>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-row-info">
+                                <strong>In-App Notifications</strong>
+                                <p>Receive alerts directly inside your Syntrix dashboard.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="inAppToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-row-info">
+                                <strong>Email Notifications</strong>
+                                <p>Receive important updates through your registered email.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="emailToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-row-info">
+                                <strong>Critical Risk Alerts</strong>
+                                <p>Get notified when critical supply chain risks are detected.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="criticalToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-row-info">
+                                <strong>AI Prediction Updates</strong>
+                                <p>Receive updates when AI models identify potential disruptions.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="predictionToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-row-info">
+                                <strong>Daily Summary</strong>
+                                <p>Receive a daily overview of shipments, risks and operations.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="summaryToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <div class="section-title">
+                            <h4>Alert Delivery</h4>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="alertFrequency">Daily Summary Delivery Time</label>
+                            <select id="alertFrequency">
+                                <option value="08:00">08:00 AM</option>
+                                <option value="09:00">09:00 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="18:00">06:00 PM</option>
+                            </select>
+                        </div>
+
+                        <div class="panel-footer">
+                            <span class="last-updated">You can update these settings anytime.</span>
+                            <button class="btn btn-primary save-tab-btn">
+                                <i data-lucide="save"></i>
+                                Save Notifications
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PRIVACY TAB -->
+                    <div class="tab-panel" id="privacyPanel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Privacy & Data</h3>
+                                <p>Control your account visibility and data preferences.</p>
+                            </div>
+                            <span class="panel-icon blue">
+                                <i data-lucide="lock-keyhole"></i>
+                            </span>
+                        </div>
+
+                        <div class="privacy-banner">
+                            <i data-lucide="shield-check"></i>
+                            <div>
+                                <strong>Your data matters</strong>
+                                <p>Manage your privacy preferences and account data controls.</p>
+                            </div>
+                        </div>
+
+                        <div class="section-title">
+                            <h4>Privacy Preferences</h4>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-row-info">
+                                <strong>Activity Tracking</strong>
+                                <p>Allow the workspace to maintain your account activity history.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="activityToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-row-info">
+                                <strong>AI Personalization</strong>
+                                <p>Allow AI features to personalize workspace recommendations.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="personalizationToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-row-info">
+                                <strong>Usage Analytics</strong>
+                                <p>Allow anonymous usage analytics to improve the platform.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="analyticsToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <div class="section-title">
+                            <h4>Account Information</h4>
+                        </div>
+
+                        <div class="privacy-detail">
+                            <div>
+                                <span>Account ID</span>
+                                <strong>SYN-USER-001</strong>
+                            </div>
+                            <div>
+                                <span>Account Type</span>
+                                <strong>Administrator</strong>
+                            </div>
+                            <div>
+                                <span>Account Status</span>
+                                <strong class="green-text">Active</strong>
+                            </div>
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <div class="danger-zone">
+                            <div>
+                                <h4>Account Actions</h4>
+                                <p>Sign out from your current Syntrix session.</p>
+                            </div>
+                            <button class="btn btn-danger" id="logoutBtn">
+                                <i data-lucide="log-out"></i>
+                                Sign Out
+                            </button>
+                        </div>
+
+                        <div class="panel-footer">
+                            <span class="last-updated">Review your privacy preferences regularly.</span>
+                            <button class="btn btn-primary save-tab-btn">
+                                <i data-lucide="save"></i>
+                                Save Privacy Settings
+                            </button>
+                        </div>
+                    </div>
+
+                </section>
+            </div>
+
+            <footer class="page-footer">
+                <span>© 2026 Syntrix Intelligence Platform</span>
+                <span>Designed for smarter supply chain operations.</span>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<!-- TOAST MESSAGE -->
+<div class="toast" id="toast">
+    <i data-lucide="check-circle-2"></i>
+    <span id="toastMessage">Changes saved successfully.</span>
+</div>
+
+<!-- LOGOUT MODAL -->
+<div class="modal-overlay" id="logoutModal">
+    <div class="modal-box">
+        <div class="modal-icon">
+            <i data-lucide="log-out"></i>
+        </div>
+        <h3>Sign Out?</h3>
+        <p>Are you sure you want to sign out of your Syntrix account?</p>
+        <div class="modal-actions">
+            <button class="btn btn-outline" id="cancelLogout">Cancel</button>
+            <button class="btn btn-danger" id="confirmLogout">Sign Out</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/settings-user-profile.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>

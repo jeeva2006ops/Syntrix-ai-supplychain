@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management | Syntrix</title>
+
+    <link rel="stylesheet" href="css/inventory-management.css">
+    <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+    <div id="syntrix-menu-container"></div>
+
+<div class="app-container">
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <div class="breadcrumb">
+                Workspace <span>/</span>
+                <strong>Inventory Management</strong>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="live-status">
+                    <span class="status-dot"></span>
+                    Live Monitoring
+                </div>
+
+                <button class="notification-button"
+                    onclick="window.location.href='notifications.html'">
+                    ♧
+                    <span class="notification-count">3</span>
+                </button>
+
+                <div class="top-avatar">AD</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="page-content">
+
+            <!-- PAGE HEADING -->
+            <section class="page-heading">
+
+                <div>
+                    <div class="eyebrow">WAREHOUSE INTELLIGENCE</div>
+
+                    <h1>Inventory Management</h1>
+
+                    <p>
+                        Monitor stock availability, manage inventory levels
+                        and prevent potential stock shortages.
+                    </p>
+                </div>
+
+                <button class="primary-button" id="openAddModal">
+                    <span>＋</span> Add New Product
+                </button>
+
+            </section>
+
+
+            <!-- INVENTORY STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Products</span>
+                        <span class="stat-icon lime">▣</span>
+                    </div>
+
+                    <h2 id="totalProducts">1,284</h2>
+
+                    <div class="stat-bottom">
+                        <span class="positive">↑ 8.2%</span>
+                        <span>vs last month</span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Stock Units</span>
+                        <span class="stat-icon blue">▤</span>
+                    </div>
+
+                    <h2 id="totalStock">48,620</h2>
+
+                    <div class="stat-bottom">
+                        <span class="positive">Stock available</span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Low Stock Items</span>
+                        <span class="stat-icon yellow">!</span>
+                    </div>
+
+                    <h2 id="lowStockCount">38</h2>
+
+                    <div class="stat-bottom">
+                        <span class="warning-text">Replenishment required</span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Out of Stock</span>
+                        <span class="stat-icon red">×</span>
+                    </div>
+
+                    <h2 id="outStockCount">7</h2>
+
+                    <div class="stat-bottom">
+                        <span class="negative">Immediate attention</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- INVENTORY OVERVIEW -->
+            <section class="overview-grid">
+
+
+                <!-- STOCK HEALTH -->
+                <div class="panel stock-health-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h3>Inventory Stock Health</h3>
+                            <p>Current stock availability overview</p>
+                        </div>
+
+                        <span class="period-tag">All Products</span>
+
+                    </div>
+
+
+                    <div class="health-content">
+
+                        <div class="health-donut">
+
+                            <div class="donut-center">
+                                <strong id="healthTotal">100%</strong>
+                                <small>Stock Health</small>
+                            </div>
+
+                        </div>
+
+
+                        <div class="health-legend">
+
+                            <div class="legend-item">
+                                <span class="legend-dot healthy"></span>
+
+                                <div>
+                                    <strong>Healthy Stock</strong>
+                                    <small>Above reorder level</small>
+                                </div>
+
+                                <b id="healthyPercent">85%</b>
+                            </div>
+
+
+                            <div class="legend-item">
+                                <span class="legend-dot low"></span>
+
+                                <div>
+                                    <strong>Low Stock</strong>
+                                    <small>Below reorder level</small>
+                                </div>
+
+                                <b id="lowPercent">10%</b>
+                            </div>
+
+
+                            <div class="legend-item">
+                                <span class="legend-dot empty"></span>
+
+                                <div>
+                                    <strong>Out of Stock</strong>
+                                    <small>Zero available units</small>
+                                </div>
+
+                                <b id="emptyPercent">5%</b>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INVENTORY VALUE -->
+                <div class="panel value-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h3>Inventory Value</h3>
+                            <p>Estimated value of current inventory</p>
+                        </div>
+
+                        <span class="value-icon">₹</span>
+
+                    </div>
+
+
+                    <div class="value-main">
+                        <span>Estimated Stock Value</span>
+
+                        <h2 id="inventoryValue">₹ 24.8L</h2>
+
+                        <span class="value-description">
+                            Illustrative sample valuation
+                        </span>
+                    </div>
+
+
+                    <div class="value-breakdown">
+
+                        <div class="value-row">
+                            <span>Electronics</span>
+                            <strong>₹ 10.2L</strong>
+                        </div>
+
+                        <div class="value-bar">
+                            <span style="width:41%; background:var(--lime)"></span>
+                        </div>
+
+
+                        <div class="value-row">
+                            <span>Raw Materials</span>
+                            <strong>₹ 8.1L</strong>
+                        </div>
+
+                        <div class="value-bar">
+                            <span style="width:33%; background:var(--blue)"></span>
+                        </div>
+
+
+                        <div class="value-row">
+                            <span>Components</span>
+                            <strong>₹ 6.5L</strong>
+                        </div>
+
+                        <div class="value-bar">
+                            <span style="width:26%; background:var(--purple)"></span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- LOW STOCK ALERT -->
+            <section class="alert-panel">
+
+                <div class="alert-symbol">!</div>
+
+                <div class="alert-content">
+
+                    <strong>Inventory Replenishment Required</strong>
+
+                    <p>
+                        Some products have reached their minimum stock levels.
+                        Review the inventory list and replenish them.
+                    </p>
+
+                </div>
+
+                <button id="showLowStock" class="alert-button">
+                    View Low Stock →
+                </button>
+
+            </section>
+
+
+            <!-- INVENTORY DIRECTORY -->
+            <section class="panel inventory-panel">
+
+                <div class="directory-heading">
+
+                    <div>
+                        <h3>Inventory Directory</h3>
+                        <p>Manage your products and monitor stock availability</p>
+                    </div>
+
+                    <button class="export-button" id="exportCSV">
+                        ↓ Export CSV
+                    </button>
+
+                </div>
+
+
+                <!-- SEARCH AND FILTER -->
+                <div class="table-controls">
+
+                    <div class="search-box">
+
+                        <span>⌕</span>
+
+                        <input
+                            type="text"
+                            id="productSearch"
+                            placeholder="Search product name, ID or warehouse..."
+                        >
+
+                    </div>
+
+
+                    <select id="categoryFilter">
+
+                        <option value="all">All Categories</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Raw Materials">Raw Materials</option>
+                        <option value="Components">Components</option>
+                        <option value="Packaging">Packaging</option>
+
+                    </select>
+
+
+                    <select id="stockFilter">
+
+                        <option value="all">All Stock Levels</option>
+                        <option value="Healthy">Healthy</option>
+                        <option value="Low">Low Stock</option>
+                        <option value="Out">Out of Stock</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- INVENTORY TABLE -->
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>PRODUCT</th>
+                                <th>CATEGORY</th>
+                                <th>WAREHOUSE</th>
+                                <th>AVAILABLE STOCK</th>
+                                <th>REORDER LEVEL</th>
+                                <th>STOCK STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="inventoryTableBody"></tbody>
+
+                    </table>
+
+
+                    <div class="empty-state" id="emptyState">
+                        No inventory products found.
+                    </div>
+
+                </div>
+
+
+                <div class="table-footer">
+
+                    <span id="resultCount">Showing 8 products</span>
+
+                    <span>Sample inventory data</span>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECENT INVENTORY ACTIVITY -->
+            <section class="panel activity-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h3>Recent Inventory Activity</h3>
+                        <p>Latest stock movements and inventory updates</p>
+                    </div>
+
+                    <span class="activity-tag">ACTIVITY LOG</span>
+
+                </div>
+
+
+                <div class="activity-list" id="activityList">
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon add">＋</div>
+
+                        <div class="activity-description">
+                            <strong>Stock replenishment</strong>
+                            <p>Electronic Components · 250 units added</p>
+                        </div>
+
+                        <div class="activity-time">Today · 10:30 AM</div>
+
+                    </div>
+
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon remove">−</div>
+
+                        <div class="activity-description">
+                            <strong>Stock dispatched</strong>
+                            <p>Industrial Motors · 80 units removed</p>
+                        </div>
+
+                        <div class="activity-time">Today · 09:15 AM</div>
+
+                    </div>
+
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon update">↻</div>
+
+                        <div class="activity-description">
+                            <strong>Inventory updated</strong>
+                            <p>Packaging Materials · Stock count adjusted</p>
+                        </div>
+
+                        <div class="activity-time">Yesterday</div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="page-footer">
+
+                SYNTRIX
+                <span>•</span>
+                AI-POWERED SUPPLY CHAIN INTELLIGENCE
+
+                <span class="footer-right">
+                    Inventory Management v1.0
+                </span>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / UPDATE PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal">
+
+    <div class="modal">
+
+        <div class="modal-heading">
+
+            <div>
+                <h2 id="modalTitle">Add New Product</h2>
+                <p>Enter product and stock information.</p>
+            </div>
+
+            <button class="close-modal" id="closeModal">×</button>
+
+        </div>
+
+
+        <form id="productForm">
+
+            <div class="form-group">
+                <label>Product Name</label>
+
+                <input
+                    type="text"
+                    id="productName"
+                    placeholder="Enter product name"
+                    required
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label>Category</label>
+
+                <select id="productCategory" required>
+
+                    <option value="Electronics">Electronics</option>
+                    <option value="Raw Materials">Raw Materials</option>
+                    <option value="Components">Components</option>
+                    <option value="Packaging">Packaging</option>
+
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label>Warehouse Location</label>
+
+                <input
+                    type="text"
+                    id="productWarehouse"
+                    placeholder="e.g. Chennai Warehouse"
+                    required
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label>Available Quantity</label>
+
+                <input
+                    type="number"
+                    id="productQuantity"
+                    min="0"
+                    placeholder="Enter quantity"
+                    required
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label>Reorder Level</label>
+
+                <input
+                    type="number"
+                    id="productReorder"
+                    min="1"
+                    placeholder="Minimum stock quantity"
+                    required
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label>Unit Price (₹)</label>
+
+                <input
+                    type="number"
+                    id="productPrice"
+                    min="0"
+                    step="0.01"
+                    placeholder="Enter unit price"
+                    required
+                >
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button" class="cancel-button" id="cancelModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-button" id="saveProduct">
+                    Add Product
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="js/inventory-management.js"></script>
+
+<script src="js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplier Management | Syntrix</title>
+
+    <link rel="stylesheet" href="css/supplier-management.css">
+    <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+    <div id="syntrix-menu-container"></div>
+
+<div class="app-container">
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <div class="breadcrumb">
+                Workspace <span>/</span>
+                <strong>Supplier Management</strong>
+            </div>
+
+            <div class="topbar-right">
+                <div class="live-status">
+                    <span class="status-dot"></span>
+                    Live Monitoring
+                </div>
+
+                <button class="notification-button"
+                    onclick="window.location.href='notifications.html'">
+                    ♧
+                    <span class="notification-count">3</span>
+                </button>
+
+                <div class="top-avatar">AD</div>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="page-content">
+
+            <!-- PAGE TITLE -->
+            <section class="page-heading">
+
+                <div>
+                    <div class="eyebrow">SUPPLY CHAIN NETWORK</div>
+                    <h1>Supplier Management</h1>
+                    <p>
+                        Monitor supplier performance, evaluate reliability
+                        and identify potential supplier risks.
+                    </p>
+                </div>
+
+                <button class="primary-button" id="openAddModal">
+                    <span>＋</span> Add New Supplier
+                </button>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Suppliers</span>
+                        <span class="stat-icon lime">♧</span>
+                    </div>
+                    <h2 id="totalSuppliers">248</h2>
+                    <div class="stat-bottom">
+                        <span class="positive">↑ 12.5%</span>
+                        <span>vs last month</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Active Suppliers</span>
+                        <span class="stat-icon blue">✓</span>
+                    </div>
+                    <h2 id="activeSuppliers">216</h2>
+                    <div class="stat-bottom">
+                        <span class="positive">87.1%</span>
+                        <span>of total suppliers</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>High Risk Suppliers</span>
+                        <span class="stat-icon red">!</span>
+                    </div>
+                    <h2 id="highRiskSuppliers">12</h2>
+                    <div class="stat-bottom">
+                        <span class="negative">Attention required</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Average Performance</span>
+                        <span class="stat-icon purple">✧</span>
+                    </div>
+                    <h2>94.6<span class="percentage">%</span></h2>
+                    <div class="stat-bottom">
+                        <span class="positive">↑ 2.4%</span>
+                        <span>vs last month</span>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- PERFORMANCE OVERVIEW -->
+            <section class="overview-grid">
+
+                <div class="panel performance-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Supplier Performance</h3>
+                            <p>Delivery reliability across your supplier network</p>
+                        </div>
+
+                        <span class="period-tag">Last 6 Months</span>
+                    </div>
+
+                    <div class="performance-content">
+
+                        <div class="performance-score">
+                            <div class="score-circle">
+                                <div>
+                                    <strong>94.6%</strong>
+                                    <small>Reliability</small>
+                                </div>
+                            </div>
+                            <div class="score-caption">
+                                <span class="status-dot"></span>
+                                Overall performance
+                            </div>
+                        </div>
+
+                        <div class="performance-metrics">
+
+                            <div class="metric-row">
+                                <div>
+                                    <span>On-time Delivery</span>
+                                    <strong>96%</strong>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill lime-fill"
+                                        style="width:96%"></div>
+                                </div>
+                            </div>
+
+                            <div class="metric-row">
+                                <div>
+                                    <span>Product Quality</span>
+                                    <strong>93%</strong>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill blue-fill"
+                                        style="width:93%"></div>
+                                </div>
+                            </div>
+
+                            <div class="metric-row">
+                                <div>
+                                    <span>Order Fulfillment</span>
+                                    <strong>91%</strong>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill purple-fill"
+                                        style="width:91%"></div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RISK DISTRIBUTION -->
+                <div class="panel risk-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Supplier Risk Distribution</h3>
+                            <p>Current supplier risk classification</p>
+                        </div>
+                        <span class="ai-tag">✧ AI INSIGHTS</span>
+                    </div>
+
+                    <div class="risk-content">
+
+                        <div class="risk-donut">
+                            <div class="donut-center">
+                                <strong>248</strong>
+                                <small>Suppliers</small>
+                            </div>
+                        </div>
+
+                        <div class="risk-legend">
+
+                            <div class="legend-item">
+                                <span class="legend-dot low"></span>
+                                <div>
+                                    <strong>Low Risk</strong>
+                                    <small>196 Suppliers</small>
+                                </div>
+                                <b>79%</b>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-dot medium"></span>
+                                <div>
+                                    <strong>Medium Risk</strong>
+                                    <small>40 Suppliers</small>
+                                </div>
+                                <b>16%</b>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-dot high"></span>
+                                <div>
+                                    <strong>High Risk</strong>
+                                    <small>12 Suppliers</small>
+                                </div>
+                                <b>5%</b>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SUPPLIER DIRECTORY -->
+            <section class="panel directory-panel">
+
+                <div class="directory-heading">
+
+                    <div>
+                        <h3>Supplier Directory</h3>
+                        <p>Manage and monitor all registered suppliers</p>
+                    </div>
+
+                    <button class="export-button" id="exportCSV">
+                        ↓ Export CSV
+                    </button>
+
+                </div>
+
+
+                <!-- SEARCH AND FILTER -->
+                <div class="table-controls">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input
+                            type="text"
+                            id="supplierSearch"
+                            placeholder="Search supplier name, ID or location..."
+                        >
+                    </div>
+
+                    <select id="riskFilter">
+                        <option value="all">All Risk Levels</option>
+                        <option value="Low">Low Risk</option>
+                        <option value="Medium">Medium Risk</option>
+                        <option value="High">High Risk</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+
+                </div>
+
+
+                <!-- TABLE -->
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>SUPPLIER</th>
+                                <th>LOCATION</th>
+                                <th>CATEGORY</th>
+                                <th>PERFORMANCE</th>
+                                <th>RISK LEVEL</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="supplierTableBody">
+                        </tbody>
+
+                    </table>
+
+                    <div class="empty-state" id="emptyState">
+                        No suppliers found matching your search.
+                    </div>
+
+                </div>
+
+                <div class="table-footer">
+                    <span id="resultCount">Showing 6 suppliers</span>
+                    <span>Sample supplier data</span>
+                </div>
+
+            </section>
+
+
+            <!-- RISK WATCHLIST -->
+            <section class="panel watchlist-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Supplier Risk Watchlist</h3>
+                        <p>Suppliers that require additional attention</p>
+                    </div>
+
+                    <span class="warning-tag">⚠ Requires Attention</span>
+                </div>
+
+                <div class="watchlist-grid">
+
+                    <div class="watch-item">
+                        <div class="watch-icon red-bg">!</div>
+                        <div>
+                            <strong>Global Components Ltd.</strong>
+                            <p>Delivery delays detected in recent orders.</p>
+                        </div>
+                        <span class="risk-badge high">High Risk</span>
+                    </div>
+
+                    <div class="watch-item">
+                        <div class="watch-icon yellow-bg">!</div>
+                        <div>
+                            <strong>Pacific Raw Materials</strong>
+                            <p>Declining supplier performance.</p>
+                        </div>
+                        <span class="risk-badge medium">Medium Risk</span>
+                    </div>
+
+                    <div class="watch-item">
+                        <div class="watch-icon yellow-bg">!</div>
+                        <div>
+                            <strong>Eastern Logistics Co.</strong>
+                            <p>Potential shipment reliability concerns.</p>
+                        </div>
+                        <span class="risk-badge medium">Medium Risk</span>
+                    </div>
+
+                </div>
+
+                <p class="watchlist-note">
+                    These are illustrative risk observations, not live AI predictions.
+                </p>
+
+            </section>
+
+            <footer class="page-footer">
+                SYNTRIX <span>•</span> AI-POWERED SUPPLY CHAIN INTELLIGENCE
+                <span class="footer-right">Supplier Management v1.0</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ADD SUPPLIER MODAL -->
+<div class="modal-overlay" id="supplierModal">
+
+    <div class="modal">
+
+        <div class="modal-heading">
+            <div>
+                <h2>Add New Supplier</h2>
+                <p>Enter the supplier information below.</p>
+            </div>
+
+            <button class="close-modal" id="closeModal">×</button>
+        </div>
+
+        <form id="supplierForm">
+
+            <div class="form-group">
+                <label>Supplier Name</label>
+                <input type="text" id="supplierName"
+                    placeholder="Enter supplier name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Location</label>
+                <input type="text" id="supplierLocation"
+                    placeholder="City, Country" required>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <input type="text" id="supplierCategory"
+                    placeholder="e.g. Electronics" required>
+            </div>
+
+            <div class="form-group">
+                <label>Performance (%)</label>
+                <input type="number" id="supplierPerformance"
+                    min="0" max="100" value="90" required>
+            </div>
+
+            <div class="form-group">
+                <label>Risk Level</label>
+                <select id="supplierRisk">
+                    <option value="Low">Low Risk</option>
+                    <option value="Medium">Medium Risk</option>
+                    <option value="High">High Risk</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <select id="supplierStatus">
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-button"
+                    id="cancelModal">Cancel</button>
+
+                <button type="submit" class="primary-button">
+                    Add Supplier
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="js/supplier-management.js"></script>
+
+<script src="js/menu.js"></script>
+</body>
+</html>

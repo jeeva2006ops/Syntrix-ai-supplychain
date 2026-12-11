@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts & Notifications | Syntrix</title>
+
+    <link rel="stylesheet" href="css/alerts-notifications.css">
+    <link rel="stylesheet" href="css/menu.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+
+<body>
+    <div id="syntrix-menu-container"></div>
+
+<div class="app">
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <i data-lucide="chevron-right"></i>
+                <strong>Alerts & Notifications</strong>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="live-status">
+                    <span class="online-dot"></span>
+                    Live Monitoring
+                </div>
+
+                <button class="icon-button" id="topNotificationBtn">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="profile">
+                    <div class="avatar">SA</div>
+                    <div>
+                        <strong>System Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <!-- PAGE INTRO -->
+            <div class="page-intro">
+
+                <div>
+                    <div class="eyebrow">
+                        <span></span>
+                        INTELLIGENT ALERT MANAGEMENT
+                    </div>
+
+                    <h1>Alerts <span>&</span> Notifications</h1>
+
+                    <p>
+                        Stay informed about supply chain disruptions,
+                        operational risks and critical system events.
+                    </p>
+                </div>
+
+                <div class="intro-actions">
+
+                    <button class="btn btn-secondary" id="markAllBtn">
+                        <i data-lucide="check-check"></i>
+                        Mark All Read
+                    </button>
+
+                    <button class="btn btn-primary" id="settingsBtn">
+                        <i data-lucide="settings-2"></i>
+                        Alert Settings
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- STATUS BANNER -->
+            <div class="monitoring-banner">
+
+                <div class="monitoring-icon">
+                    <i data-lucide="activity"></i>
+                </div>
+
+                <div class="monitoring-text">
+                    <strong>AI Alert Monitoring Active</strong>
+                    <p>
+                        Syntrix is continuously monitoring shipment,
+                        supplier, weather and inventory events.
+                    </p>
+                </div>
+
+                <div class="monitoring-status">
+                    <span class="online-dot"></span>
+                    SYSTEM ACTIVE
+                </div>
+
+            </div>
+
+            <!-- KPI SECTION -->
+            <div class="section-heading">
+                <div>
+                    <h2>Notification Overview</h2>
+                    <p>Summary of your current notification activity</p>
+                </div>
+                <span class="section-tag">LIVE OVERVIEW</span>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">
+                            <i data-lucide="bell"></i>
+                        </div>
+                        <span class="stat-label">ALL ALERTS</span>
+                    </div>
+                    <h3 id="totalAlerts">10</h3>
+                    <p>Total notifications received</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon yellow">
+                            <i data-lucide="mail"></i>
+                        </div>
+                        <span class="stat-label">UNREAD</span>
+                    </div>
+                    <h3 id="unreadAlerts">6</h3>
+                    <p>Awaiting your attention</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon red">
+                            <i data-lucide="alert-octagon"></i>
+                        </div>
+                        <span class="stat-label">CRITICAL</span>
+                    </div>
+                    <h3 id="criticalAlerts">2</h3>
+                    <p>Require immediate attention</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon lime">
+                            <i data-lucide="shield-check"></i>
+                        </div>
+                        <span class="stat-label">RESOLVED</span>
+                    </div>
+                    <h3 id="resolvedAlerts">4</h3>
+                    <p>Successfully addressed</p>
+                </article>
+
+            </div>
+
+            <!-- MAIN NOTIFICATION LAYOUT -->
+            <div class="notification-layout">
+
+                <!-- LEFT SIDE: NOTIFICATION CENTER -->
+                <section class="panel notification-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Notification Center</h3>
+                            <p>Monitor and manage all supply chain alerts</p>
+                        </div>
+
+                        <button class="icon-button panel-refresh" id="refreshBtn"
+                                title="Refresh notifications">
+                            <i data-lucide="refresh-cw"></i>
+                        </button>
+                    </div>
+
+                    <!-- SEARCH -->
+                    <div class="search-filter-row">
+
+                        <div class="search-box">
+                            <i data-lucide="search"></i>
+                            <input type="text"
+                                   id="searchInput"
+                                   placeholder="Search notifications...">
+                            <kbd>/</kbd>
+                        </div>
+
+                        <select id="priorityFilter">
+                            <option value="all">All Priorities</option>
+                            <option value="critical">Critical</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+
+                        <select id="statusFilter">
+                            <option value="all">All Status</option>
+                            <option value="unread">Unread</option>
+                            <option value="read">Read</option>
+                            <option value="resolved">Resolved</option>
+                        </select>
+
+                    </div>
+
+                    <!-- CATEGORY TABS -->
+                    <div class="category-tabs" id="categoryTabs">
+
+                        <button class="category-tab active" data-category="all">
+                            All <span id="allTabCount">10</span>
+                        </button>
+
+                        <button class="category-tab" data-category="shipment">
+                            Shipments
+                        </button>
+
+                        <button class="category-tab" data-category="supplier">
+                            Suppliers
+                        </button>
+
+                        <button class="category-tab" data-category="weather">
+                            Weather
+                        </button>
+
+                        <button class="category-tab" data-category="inventory">
+                            Inventory
+                        </button>
+
+                        <button class="category-tab" data-category="ai">
+                            AI Alerts
+                        </button>
+
+                    </div>
+
+                    <!-- NOTIFICATION LIST -->
+                    <div class="notification-list" id="notificationList">
+
+                        <!-- Notifications are generated by JavaScript -->
+
+                    </div>
+
+                    <!-- EMPTY STATE -->
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon">
+                            <i data-lucide="inbox"></i>
+                        </div>
+                        <h3>No notifications found</h3>
+                        <p>Try changing your search or filter settings.</p>
+                        <button class="btn btn-secondary" id="resetFiltersBtn">
+                            Reset Filters
+                        </button>
+                    </div>
+
+                    <div class="list-footer">
+                        <span id="showingText">Showing 10 notifications</span>
+                        <button id="clearBtn" class="clear-btn">
+                            <i data-lucide="trash-2"></i>
+                            Clear Notifications
+                        </button>
+                    </div>
+
+                </section>
+
+                <!-- RIGHT SIDE: ALERT SUMMARY -->
+                <aside class="right-column">
+
+                    <!-- PRIORITY SUMMARY -->
+                    <section class="panel priority-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Alert Priority</h3>
+                                <p>Current notification severity</p>
+                            </div>
+                        </div>
+
+                        <div class="priority-item">
+                            <div class="priority-heading">
+                                <span><i class="priority-dot critical-dot"></i> Critical</span>
+                                <strong id="priorityCritical">2</strong>
+                            </div>
+                            <div class="priority-track">
+                                <div class="priority-fill critical-fill" id="criticalBar"></div>
+                            </div>
+                        </div>
+
+                        <div class="priority-item">
+                            <div class="priority-heading">
+                                <span><i class="priority-dot high-dot"></i> High</span>
+                                <strong id="priorityHigh">3</strong>
+                            </div>
+                            <div class="priority-track">
+                                <div class="priority-fill high-fill" id="highBar"></div>
+                            </div>
+                        </div>
+
+                        <div class="priority-item">
+                            <div class="priority-heading">
+                                <span><i class="priority-dot medium-dot"></i> Medium</span>
+                                <strong id="priorityMedium">3</strong>
+                            </div>
+                            <div class="priority-track">
+                                <div class="priority-fill medium-fill" id="mediumBar"></div>
+                            </div>
+                        </div>
+
+                        <div class="priority-item">
+                            <div class="priority-heading">
+                                <span><i class="priority-dot low-dot"></i> Low</span>
+                                <strong id="priorityLow">2</strong>
+                            </div>
+                            <div class="priority-track">
+                                <div class="priority-fill low-fill" id="lowBar"></div>
+                            </div>
+                        </div>
+
+                    </section>
+
+                    <!-- CATEGORY SUMMARY -->
+                    <section class="panel category-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Alert Categories</h3>
+                                <p>Notifications by source</p>
+                            </div>
+                        </div>
+
+                        <div class="category-summary-list">
+
+                            <div>
+                                <span><i data-lucide="package" class="blue-text"></i> Shipments</span>
+                                <strong id="shipmentCount">2</strong>
+                            </div>
+
+                            <div>
+                                <span><i data-lucide="truck" class="purple-text"></i> Suppliers</span>
+                                <strong id="supplierCount">2</strong>
+                            </div>
+
+                            <div>
+                                <span><i data-lucide="cloud-lightning" class="yellow-text"></i> Weather</span>
+                                <strong id="weatherCount">2</strong>
+                            </div>
+
+                            <div>
+                                <span><i data-lucide="warehouse" class="lime-text"></i> Inventory</span>
+                                <strong id="inventoryCount">2</strong>
+                            </div>
+
+                            <div>
+                                <span><i data-lucide="brain-circuit" class="red-text"></i> AI Predictions</span>
+                                <strong id="aiCount">2</strong>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- QUICK TIP -->
+                    <section class="ai-tip">
+
+                        <div class="tip-icon">
+                            <i data-lucide="brain-circuit"></i>
+                        </div>
+
+                        <span class="tip-label">SYNTRIX AI INSIGHT</span>
+
+                        <h3>Stay ahead of disruptions.</h3>
+
+                        <p>
+                            Prioritize critical alerts first. Early action
+                            can help minimize delivery delays and financial losses.
+                        </p>
+
+                        <div class="tip-footer">
+                            <span class="online-dot"></span>
+                            AI MONITORING ENABLED
+                        </div>
+
+                    </section>
+
+                </aside>
+
+            </div>
+
+            <!-- NOTIFICATION SETTINGS -->
+            <section class="panel settings-panel" id="settingsPanel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Notification Preferences</h3>
+                        <p>Customize how your system manages alerts</p>
+                    </div>
+
+                    <span class="section-tag">PREFERENCES</span>
+                </div>
+
+                <div class="settings-grid">
+
+                    <div class="setting-item">
+                        <div class="setting-icon blue">
+                            <i data-lucide="package"></i>
+                        </div>
+                        <div class="setting-info">
+                            <strong>Shipment Alerts</strong>
+                            <small>Delays, route changes and delivery updates</small>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked data-setting="shipment">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-icon purple">
+                            <i data-lucide="truck"></i>
+                        </div>
+                        <div class="setting-info">
+                            <strong>Supplier Alerts</strong>
+                            <small>Supplier failures and performance issues</small>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked data-setting="supplier">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-icon yellow">
+                            <i data-lucide="cloud-lightning"></i>
+                        </div>
+                        <div class="setting-info">
+                            <strong>Weather Alerts</strong>
+                            <small>Severe weather and route risks</small>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked data-setting="weather">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-icon lime">
+                            <i data-lucide="warehouse"></i>
+                        </div>
+                        <div class="setting-info">
+                            <strong>Inventory Alerts</strong>
+                            <small>Low stock and stockout warnings</small>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked data-setting="inventory">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-icon red">
+                            <i data-lucide="brain-circuit"></i>
+                        </div>
+                        <div class="setting-info">
+                            <strong>AI Prediction Alerts</strong>
+                            <small>Predicted disruptions and risk warnings</small>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked data-setting="ai">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-icon blue">
+                            <i data-lucide="volume-2"></i>
+                        </div>
+                        <div class="setting-info">
+                            <strong>Sound Notifications</strong>
+                            <small>Play sound when a new alert arrives</small>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" data-setting="sound">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                </div>
+
+                <div class="settings-footer">
+                    <span id="settingsMessage">Your preferences are applied locally.</span>
+                    <button class="btn btn-primary" id="saveSettingsBtn">
+                        <i data-lucide="save"></i>
+                        Save Preferences
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <span>© 2026 Syntrix Intelligence Platform</span>
+                <span>
+                    <span class="online-dot"></span>
+                    Alert Monitoring Operational
+                </span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+    <i data-lucide="check-circle-2"></i>
+    <span id="toastMessage">Action completed successfully.</span>
+</div>
+
+<!-- CONFIRMATION MODAL -->
+<div class="modal-overlay" id="confirmModal">
+    <div class="confirm-modal">
+        <div class="modal-icon">
+            <i data-lucide="alert-triangle"></i>
+        </div>
+        <h3 id="modalTitle">Clear notifications?</h3>
+        <p id="modalDescription">
+            This action will remove all notifications from the current list.
+        </p>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" id="cancelModal">Cancel</button>
+            <button class="btn btn-danger" id="confirmModalBtn">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/alerts-notifications.js"></script>
+
+<script>
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+</script>
+
+<script src="js/menu.js"></script>
+</body>
+</html>

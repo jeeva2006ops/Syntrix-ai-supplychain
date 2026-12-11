@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Disruption Prediction | Syntrix</title>
+    <link rel="stylesheet" href="css/ai-disruption-prediction.css">
+    <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+    <div id="syntrix-menu-container"></div>
+<div class="app-shell">
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+                <div class="breadcrumb">Intelligence <span>/</span> <strong>AI Disruption Prediction</strong></div>
+            </div>
+            <div class="topbar-right">
+                <div class="system-pill"><span></span> AI Monitoring Active</div>
+                <button class="icon-button" id="notificationButton" aria-label="Notifications">♧<i></i></button>
+                <div class="profile">
+                    <div class="avatar">AD</div>
+                    <div class="profile-info"><strong>Admin User</strong><small>Administrator</small></div>
+                    <span class="profile-arrow">⌄</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-container">
+            <section class="page-heading">
+                <div>
+                    <div class="eyebrow"><span class="eyebrow-line"></span> PREDICTIVE INTELLIGENCE ENGINE</div>
+                    <h1>AI Disruption <span>Prediction</span></h1>
+                    <p>Identify potential supply chain disruptions before they impact your operations.</p>
+                </div>
+                <div class="heading-actions">
+                    <div class="last-updated"><span class="live-dot"></span> <span id="lastUpdated">Updated just now</span></div>
+                    <button class="primary-button" id="runPredictionButton">
+                        <span>✳</span> Run AI Prediction
+                    </button>
+                </div>
+            </section>
+
+            <section class="ai-banner">
+                <div class="ai-banner-icon">✳</div>
+                <div class="ai-banner-copy">
+                    <div class="banner-kicker">SYNTRIX PREDICTIVE ENGINE <span>DEMO MODE</span></div>
+                    <h2>See the risk before it becomes a disruption.</h2>
+                    <p>AI-powered analysis of shipment, supplier, weather and inventory signals to identify emerging risks.</p>
+                </div>
+                <div class="banner-decoration">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="orbit-core">AI</div>
+                    <span class="orbit-point point-one"></span>
+                    <span class="orbit-point point-two"></span>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-top"><span>Total Predictions</span><span class="stat-icon lime">✳</span></div>
+                    <div class="stat-value" id="totalPredictions">128</div>
+                    <div class="stat-foot"><span class="trend positive">↗ 12.8%</span> <span>vs last 7 days</span></div>
+                    <div class="stat-spark spark-lime"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>High Risk Detected</span><span class="stat-icon red">!</span></div>
+                    <div class="stat-value" id="highRiskCount">08</div>
+                    <div class="stat-foot"><span class="trend negative">↑ 2 cases</span> <span>need attention</span></div>
+                    <div class="stat-spark spark-red"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>Medium Risk</span><span class="stat-icon yellow">◈</span></div>
+                    <div class="stat-value" id="mediumRiskCount">16</div>
+                    <div class="stat-foot"><span class="trend neutral">Monitoring</span> <span>potential issues</span></div>
+                    <div class="stat-spark spark-yellow"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>Shipments Protected</span><span class="stat-icon blue">⌁</span></div>
+                    <div class="stat-value" id="protectedCount">42</div>
+                    <div class="stat-foot"><span class="trend positive">↗ 8.4%</span> <span>potentially safeguarded</span></div>
+                    <div class="stat-spark spark-blue"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </article>
+            </section>
+
+            <section class="overview-grid">
+                <article class="panel risk-overview">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Disruption Risk Overview</h3>
+                            <p>Distribution of predicted risk levels</p>
+                        </div>
+                        <span class="period-tag">Last 7 days <span>⌄</span></span>
+                    </div>
+                    <div class="risk-chart-layout">
+                        <div class="donut-wrap">
+                            <div class="donut-chart">
+                                <div class="donut-center"><strong id="riskTotal">32</strong><span>Active risks</span></div>
+                            </div>
+                        </div>
+                        <div class="risk-legend">
+                            <div><span class="legend-dot critical"></span><span>Critical</span><strong id="criticalLegend">3</strong></div>
+                            <div><span class="legend-dot high"></span><span>High</span><strong>5</strong></div>
+                            <div><span class="legend-dot medium"></span><span>Medium</span><strong>16</strong></div>
+                            <div><span class="legend-dot low"></span><span>Low</span><strong>8</strong></div>
+                        </div>
+                    </div>
+                    <div class="chart-note"><span class="note-mark">i</span> Risk distribution is based on the sample prediction dataset.</div>
+                </article>
+
+                <article class="panel signal-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Risk Signal Breakdown</h3>
+                            <p>Key sources contributing to disruption risk</p>
+                        </div>
+                        <span class="mini-badge">AI ANALYSIS</span>
+                    </div>
+                    <div class="signal-list">
+                        <div class="signal-item">
+                            <div class="signal-head"><span><i class="signal-symbol weather">☼</i> Weather conditions</span><strong>82%</strong></div>
+                            <div class="progress-track"><div class="progress-fill weather-fill" style="width:82%"></div></div>
+                            <small>Severe weather exposure detected</small>
+                        </div>
+                        <div class="signal-item">
+                            <div class="signal-head"><span><i class="signal-symbol supplier">♙</i> Supplier performance</span><strong>68%</strong></div>
+                            <div class="progress-track"><div class="progress-fill supplier-fill" style="width:68%"></div></div>
+                            <small>Delivery reliability below target</small>
+                        </div>
+                        <div class="signal-item">
+                            <div class="signal-head"><span><i class="signal-symbol route">⌖</i> Route conditions</span><strong>54%</strong></div>
+                            <div class="progress-track"><div class="progress-fill route-fill" style="width:54%"></div></div>
+                            <small>Potential congestion on active routes</small>
+                        </div>
+                        <div class="signal-item">
+                            <div class="signal-head"><span><i class="signal-symbol inventory">▦</i> Inventory levels</span><strong>36%</strong></div>
+                            <div class="progress-track"><div class="progress-fill inventory-fill" style="width:36%"></div></div>
+                            <small>Low stock exposure in selected items</small>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="panel predictions-panel">
+                <div class="panel-heading predictions-heading">
+                    <div>
+                        <h3>Predicted Disruptions</h3>
+                        <p>Potential disruptions identified across monitored shipments</p>
+                    </div>
+                    <div class="table-actions">
+                        <div class="search-box"><span>⌕</span><input type="search" id="predictionSearch" placeholder="Search shipment..."></div>
+                        <select id="riskFilter" aria-label="Filter by risk">
+                            <option value="all">All risk levels</option>
+                            <option value="Critical">Critical</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>SHIPMENT / ROUTE</th>
+                                <th>DISRUPTION TYPE</th>
+                                <th>PROBABILITY</th>
+                                <th>RISK LEVEL</th>
+                                <th>PREDICTED IMPACT</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="predictionTableBody"></tbody>
+                    </table>
+                    <div class="empty-state" id="emptyState" hidden>No predictions match your search.</div>
+                </div>
+                <div class="table-footer">
+                    <span id="tableCount">Showing 5 predictions</span>
+                    <span>Sample dataset <i class="sample-dot"></i></span>
+                </div>
+            </section>
+
+            <section class="analysis-grid">
+                <article class="panel detail-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Prediction Analysis</h3>
+                            <p>Detailed intelligence for selected shipment</p>
+                        </div>
+                        <span class="analysis-id" id="analysisId">SYN-2048</span>
+                    </div>
+                    <div class="selected-shipment">
+                        <div class="shipment-symbol">▣</div>
+                        <div><strong id="analysisShipment">Electronic Components</strong><small id="analysisRoute">Shanghai → Chennai</small></div>
+                        <span class="risk-pill high-pill" id="analysisRisk">HIGH RISK</span>
+                    </div>
+                    <div class="analysis-summary">
+                        <span class="section-overline">PREDICTED DISRUPTION</span>
+                        <h4 id="analysisTitle">Severe weather delay</h4>
+                        <p id="analysisDescription">Weather conditions along the shipping route may cause a delay in the expected delivery schedule.</p>
+                    </div>
+                    <div class="analysis-metrics">
+                        <div><span>Probability</span><strong id="analysisProbability">87%</strong></div>
+                        <div><span>Estimated delay</span><strong id="analysisDelay">2–4 days</strong></div>
+                        <div><span>Potential impact</span><strong id="analysisImpact">$18,500</strong></div>
+                    </div>
+                    <div class="confidence-row">
+                        <span>Model confidence <strong id="confidenceValue">91%</strong></span>
+                        <div class="confidence-track"><i id="confidenceBar" style="width:91%"></i></div>
+                    </div>
+                </article>
+
+                <article class="panel factors-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Contributing Risk Factors</h3>
+                            <p>Signals associated with this prediction</p>
+                        </div>
+                        <span class="factor-count">04 FACTORS</span>
+                    </div>
+                    <div class="factor-list" id="factorList">
+                        <div class="factor-row"><span class="factor-icon weather">☼</span><div><strong>Weather exposure</strong><small>Severe weather forecast on route</small></div><span class="factor-level high-text">High</span></div>
+                        <div class="factor-row"><span class="factor-icon supplier">♙</span><div><strong>Supplier reliability</strong><small>Recent delivery performance decline</small></div><span class="factor-level medium-text">Medium</span></div>
+                        <div class="factor-row"><span class="factor-icon route">⌖</span><div><strong>Route congestion</strong><small>Increased traffic near transit hub</small></div><span class="factor-level medium-text">Medium</span></div>
+                        <div class="factor-row"><span class="factor-icon inventory">▦</span><div><strong>Inventory exposure</strong><small>Limited buffer stock available</small></div><span class="factor-level low-text">Low</span></div>
+                    </div>
+                    <div class="factor-foot"><span class="pulse-dot"></span> Multiple risk signals detected</div>
+                </article>
+            </section>
+
+            <section class="recommendation-panel">
+                <div class="recommendation-left">
+                    <div class="recommendation-icon">✳</div>
+                    <div>
+                        <div class="recommendation-kicker">SYNTRIX AI RECOMMENDATION <span>DEMO</span></div>
+                        <h3>Recommended preventive action</h3>
+                        <p id="recommendationText">Consider an alternative shipping route to reduce exposure to severe weather conditions. Notify the receiving team about the possible delay.</p>
+                        <div class="recommendation-meta"><span>✦ Risk reduction strategy</span><span>◷ Suggested before disruption</span></div>
+                    </div>
+                </div>
+                <button class="outline-button" id="recommendationButton">View action details <span>↗</span></button>
+            </section>
+
+            <footer class="page-footer">
+                <span>© 2026 Syntrix Intelligence Platform</span>
+                <span><i class="footer-status"></i> Predictive engine interface · Demonstration data</span>
+            </footer>
+        </div>
+    </main>
+</div>
+
+<div class="toast" id="toast"><span>✓</span><p id="toastMessage">Prediction completed</p></div>
+
+<div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+        <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+        <div class="modal-icon">✳</div>
+        <div class="eyebrow">SYNTRIX INTELLIGENCE</div>
+        <h2 id="modalTitle">Prediction details</h2>
+        <p id="modalDescription"></p>
+        <div class="modal-info" id="modalInfo"></div>
+        <button class="primary-button modal-done" id="modalDone">Close details</button>
+    </div>
+</div>
+
+<script src="js/ai-disruption-prediction.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipment Management | Syntrix</title>
+    <link rel="stylesheet" href="css/shipment-management.css">
+    <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+    <div id="syntrix-menu-container"></div>
+
+<div class="app-shell">
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div>
+                    <div class="breadcrumb">Workspace <span>/</span> Operations</div>
+                    <div class="page-heading">Shipment Management</div>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="system-indicator">
+                    <span class="status-dot"></span> Live monitoring
+                </div>
+                <button class="icon-button" id="notificationButton" aria-label="Notifications">♧</button>
+                <div class="profile">
+                    <div class="profile-avatar">A</div>
+                    <div class="profile-info">
+                        <strong>Admin User</strong>
+                        <small>Administrator</small>
+                    </div>
+                    <span class="profile-arrow">⌄</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-content">
+
+            <!-- Intro -->
+            <section class="intro-section">
+                <div>
+                    <div class="eyebrow"><span></span> LOGISTICS OPERATIONS</div>
+                    <h1>Control every <span>shipment.</span></h1>
+                    <p>Manage your shipments, track delivery progress, and identify operational issues from one place.</p>
+                </div>
+
+                <div class="intro-actions">
+                    <button class="button button-secondary" id="exportButton">
+                        <span>↓</span> Export CSV
+                    </button>
+                    <button class="button button-primary" id="addShipmentButton">
+                        <span>＋</span> Add shipment
+                    </button>
+                </div>
+            </section>
+
+            <!-- Journey Banner -->
+            <section class="journey-banner">
+                <div class="journey-copy">
+                    <div class="banner-label">SHIPMENT NETWORK</div>
+                    <h2>Keep your supply chain <span>moving.</span></h2>
+                    <p>One operational view for every shipment in your network.</p>
+                    <div class="journey-tags">
+                        <span>● Live operations</span>
+                        <span>Route visibility</span>
+                    </div>
+                </div>
+
+                <div class="journey-visual">
+                    <div class="journey-node">
+                        <div class="node-icon">⌂</div>
+                        <small>ORIGIN</small>
+                        <strong>Supplier</strong>
+                    </div>
+                    <div class="journey-line">
+                        <span class="moving-dot"></span>
+                    </div>
+                    <div class="journey-node active-node">
+                        <div class="node-icon">⇄</div>
+                        <small>IN TRANSIT</small>
+                        <strong>On the way</strong>
+                    </div>
+                    <div class="journey-line">
+                        <span class="moving-dot second-dot"></span>
+                    </div>
+                    <div class="journey-node">
+                        <div class="node-icon">▣</div>
+                        <small>DESTINATION</small>
+                        <strong>Customer</strong>
+                    </div>
+                </div>
+                <div class="banner-decoration"></div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Total shipments</span>
+                        <span class="stat-icon lime-icon">⇄</span>
+                    </div>
+                    <div class="stat-value" id="totalCount">0</div>
+                    <div class="stat-bottom"><span class="stat-accent lime-text">All records</span><span>Across your network</span></div>
+                    <div class="stat-line lime-line"></div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">In transit</span>
+                        <span class="stat-icon blue-icon">➤</span>
+                    </div>
+                    <div class="stat-value" id="transitCount">0</div>
+                    <div class="stat-bottom"><span class="stat-accent blue-text">Moving</span><span>Currently on route</span></div>
+                    <div class="stat-line blue-line"></div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Delivered</span>
+                        <span class="stat-icon purple-icon">✓</span>
+                    </div>
+                    <div class="stat-value" id="deliveredCount">0</div>
+                    <div class="stat-bottom"><span class="stat-accent purple-text">Completed</span><span>Successfully delivered</span></div>
+                    <div class="stat-line purple-line"></div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Delayed / At risk</span>
+                        <span class="stat-icon yellow-icon">!</span>
+                    </div>
+                    <div class="stat-value" id="riskCount">0</div>
+                    <div class="stat-bottom"><span class="stat-accent yellow-text">Attention</span><span>Needs monitoring</span></div>
+                    <div class="stat-line yellow-line"></div>
+                </article>
+            </section>
+
+            <!-- Main workspace -->
+            <section class="workspace-grid">
+
+                <div class="shipment-panel">
+                    <div class="panel-header">
+                        <div>
+                            <div class="section-kicker">OPERATIONS DATABASE</div>
+                            <h2>All shipments <span class="record-count" id="recordCount">0 records</span></h2>
+                            <p>Review and manage your shipment activity.</p>
+                        </div>
+                        <button class="text-button" id="refreshButton">↻ Refresh</button>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="toolbar">
+                        <div class="search-box">
+                            <span>⌕</span>
+                            <input type="search" id="searchInput" placeholder="Search ID, product, supplier...">
+                            <kbd>⌘ K</kbd>
+                        </div>
+
+                        <select id="statusFilter" aria-label="Filter by status">
+                            <option value="all">All statuses</option>
+                            <option value="In Transit">In Transit</option>
+                            <option value="Delivered">Delivered</option>
+                            <option value="Delayed">Delayed</option>
+                            <option value="At Risk">At Risk</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+
+                        <select id="priorityFilter" aria-label="Filter by priority">
+                            <option value="all">All priorities</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>SHIPMENT</th>
+                                    <th>ROUTE</th>
+                                    <th>TRANSPORT</th>
+                                    <th>EXPECTED DATE</th>
+                                    <th>PRIORITY</th>
+                                    <th>STATUS</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody id="shipmentTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <span id="tableSummary">Showing 0 shipments</span>
+                        <button class="text-button" id="clearFiltersButton">Clear filters ×</button>
+                    </div>
+                </div>
+
+                <!-- Right side panel -->
+                <aside class="insights-panel">
+                    <div class="insights-header">
+                        <div>
+                            <div class="section-kicker">OPERATIONAL INTELLIGENCE</div>
+                            <h2>Shipment pulse</h2>
+                        </div>
+                        <span class="pulse-indicator"></span>
+                    </div>
+
+                    <div class="pulse-card">
+                        <div class="pulse-title">
+                            <span>Network status</span>
+                            <span class="live-label">LIVE</span>
+                        </div>
+                        <div class="pulse-score">
+                            <strong id="healthPercentage">100%</strong>
+                            <span>healthy shipments</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="healthProgress"></div>
+                        </div>
+                        <p>Based on the current shipment records.</p>
+                    </div>
+
+                    <div class="insight-block">
+                        <div class="insight-heading">
+                            <span class="insight-symbol yellow-symbol">!</span>
+                            <h3>Needs attention</h3>
+                        </div>
+                        <div id="attentionList" class="attention-list"></div>
+                    </div>
+
+                    <div class="insight-block">
+                        <div class="insight-heading">
+                            <span class="insight-symbol blue-symbol">↗</span>
+                            <h3>Quick actions</h3>
+                        </div>
+                        <button class="quick-action" id="quickAddButton">
+                            <span class="quick-action-icon">＋</span>
+                            <span><strong>Create shipment</strong><small>Add a new shipment record</small></span>
+                            <b>›</b>
+                        </button>
+                        <button class="quick-action" id="quickExportButton">
+                            <span class="quick-action-icon">↓</span>
+                            <span><strong>Export records</strong><small>Download shipment data</small></span>
+                            <b>›</b>
+                        </button>
+                    </div>
+
+                    <div class="ai-note">
+                        <span class="ai-note-icon">✳</span>
+                        <div>
+                            <strong>Syntrix Intelligence</strong>
+                            <p>AI risk predictions and automated recommendations will be connected in a later development stage.</p>
+                        </div>
+                    </div>
+                </aside>
+            </section>
+
+            <footer class="page-footer">
+                <span>© 2026 Syntrix · Supply Chain Intelligence</span>
+                <span>Shipment Management <b>•</b> Demo data</span>
+            </footer>
+        </div>
+    </main>
+</div>
+
+<!-- Add / Edit Modal -->
+<div class="modal-overlay" id="shipmentModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <div class="section-kicker">SHIPMENT RECORD</div>
+                <h2 id="modalTitle">Add new shipment</h2>
+                <p>Enter the shipment information below.</p>
+            </div>
+            <button class="modal-close" id="closeModal">&times;</button>
+        </div>
+
+        <form id="shipmentForm">
+            <div class="form-grid">
+                <label>Shipment ID
+                    <input type="text" id="shipmentId" placeholder="e.g. SYN-1050" required>
+                </label>
+                <label>Product name
+                    <input type="text" id="productName" placeholder="e.g. Electronic components" required>
+                </label>
+                <label>Supplier
+                    <input type="text" id="supplierName" placeholder="Supplier name" required>
+                </label>
+                <label>Destination
+                    <input type="text" id="destination" placeholder="City / Country" required>
+                </label>
+                <label>Transport method
+                    <select id="transportMethod" required>
+                        <option value="">Select transport</option>
+                        <option>Air Freight</option>
+                        <option>Sea Freight</option>
+                        <option>Road</option>
+                        <option>Rail</option>
+                    </select>
+                </label>
+                <label>Expected delivery
+                    <input type="date" id="expectedDate" required>
+                </label>
+                <label>Priority
+                    <select id="shipmentPriority" required>
+                        <option value="High">High</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </label>
+                <label>Status
+                    <select id="shipmentStatus" required>
+                        <option>Pending</option>
+                        <option>In Transit</option>
+                        <option>Delivered</option>
+                        <option>Delayed</option>
+                        <option>At Risk</option>
+                    </select>
+                </label>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="button button-secondary" id="cancelModal">Cancel</button>
+                <button type="submit" class="button button-primary" id="saveShipmentButton">Save shipment</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Details Modal -->
+<div class="modal-overlay" id="detailsModal">
+    <div class="modal details-modal">
+        <div class="modal-header">
+            <div>
+                <div class="section-kicker">SHIPMENT INFORMATION</div>
+                <h2>Shipment details</h2>
+                <p id="detailsSubtitle">Full shipment record.</p>
+            </div>
+            <button class="modal-close" id="closeDetailsModal">&times;</button>
+        </div>
+        <div id="detailsContent" class="details-content"></div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/shipment-management.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>

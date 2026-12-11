@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Recovery Recommendations | Syntrix</title>
+
+    <link rel="stylesheet" href="css/ai-recovery-recommendations.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div id="syntrix-menu-container"></div>
+
+<div class="app-container">
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <div class="breadcrumb">AI INTELLIGENCE / RECOVERY</div>
+                    <h2>AI Recovery Recommendations</h2>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="live-status">
+                    <span class="status-dot"></span>
+                    AI ENGINE ACTIVE
+                </div>
+
+                <button class="icon-button" onclick="showToast('You are all caught up!')">
+                    <i data-lucide="bell"></i>
+                    <span class="bell-dot"></span>
+                </button>
+
+                <div class="top-avatar">SA</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <!-- INTRO -->
+            <div class="page-intro">
+
+                <div>
+                    <div class="eyebrow">
+                        <i data-lucide="sparkles"></i>
+                        INTELLIGENT RECOVERY ENGINE
+                    </div>
+
+                    <h1>Turn disruptions into <span>recovery opportunities.</span></h1>
+
+                    <p>
+                        AI-powered recovery strategies to resolve supply chain
+                        disruptions, minimize financial losses and restore
+                        operational efficiency.
+                    </p>
+                </div>
+
+                <button class="primary-button" id="generateBtn">
+                    <i data-lucide="sparkles"></i>
+                    Generate Recommendations
+                </button>
+
+            </div>
+
+
+            <!-- KPI CARDS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Recommendations</span>
+                        <div class="stat-icon lime-icon">
+                            <i data-lucide="lightbulb"></i>
+                        </div>
+                    </div>
+                    <h2 id="totalRecommendations">24</h2>
+                    <div class="stat-footer">
+                        <span class="positive">+12.5%</span>
+                        <span>vs last week</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Critical Disruptions</span>
+                        <div class="stat-icon red-icon">
+                            <i data-lucide="alert-triangle"></i>
+                        </div>
+                    </div>
+                    <h2>06</h2>
+                    <div class="stat-footer">
+                        <span class="negative">Needs attention</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Recovered Shipments</span>
+                        <div class="stat-icon blue-icon">
+                            <i data-lucide="package-check"></i>
+                        </div>
+                    </div>
+                    <h2 id="recoveredCount">18</h2>
+                    <div class="stat-footer">
+                        <span class="positive">+8 recovered</span>
+                        <span>this month</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Estimated Cost Savings</span>
+                        <div class="stat-icon purple-icon">
+                            <i data-lucide="wallet"></i>
+                        </div>
+                    </div>
+                    <h2>₹8.45L</h2>
+                    <div class="stat-footer">
+                        <span class="positive">+18.2%</span>
+                        <span>potential savings</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- AI ENGINE STATUS -->
+            <div class="engine-banner">
+
+                <div class="engine-left">
+                    <div class="engine-symbol">
+                        <i data-lucide="brain-circuit"></i>
+                    </div>
+
+                    <div>
+                        <span class="engine-label">SYNTRIX AI ENGINE</span>
+                        <h3>Recovery Intelligence System</h3>
+                        <p>
+                            Analyzing disruption data and identifying
+                            optimal recovery strategies.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="engine-right">
+                    <div class="engine-indicator">
+                        <span class="status-dot"></span>
+                        OPERATIONAL
+                    </div>
+                    <div class="engine-detail">
+                        <span>Model confidence</span>
+                        <strong>94.8%</strong>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- FILTER SECTION -->
+            <div class="section-header">
+
+                <div>
+                    <h2>Recommended Recovery Strategies</h2>
+                    <p>AI-generated solutions based on detected supply chain risks.</p>
+                </div>
+
+                <div class="filter-actions">
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="searchInput"
+                               placeholder="Search recommendations...">
+                    </div>
+
+                    <button class="outline-button" id="refreshBtn">
+                        <i data-lucide="refresh-cw"></i>
+                        Refresh
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- FILTER TABS -->
+            <div class="filter-tabs" id="filterTabs">
+                <button class="filter-tab active" data-filter="all">
+                    All Strategies <span>06</span>
+                </button>
+
+                <button class="filter-tab" data-filter="critical">
+                    Critical <span>02</span>
+                </button>
+
+                <button class="filter-tab" data-filter="high">
+                    High <span>02</span>
+                </button>
+
+                <button class="filter-tab" data-filter="medium">
+                    Medium <span>02</span>
+                </button>
+            </div>
+
+
+            <!-- RECOMMENDATION CARDS -->
+            <div class="recommendations-grid" id="recommendationsGrid">
+
+
+                <!-- CARD 1 -->
+                <article class="recommendation-card" data-priority="critical">
+
+                    <div class="card-top">
+                        <div class="strategy-icon red-icon">
+                            <i data-lucide="route"></i>
+                        </div>
+
+                        <span class="priority critical">CRITICAL PRIORITY</span>
+                    </div>
+
+                    <div class="strategy-category">ROUTE OPTIMIZATION</div>
+
+                    <h3>Reroute Shipment Through Alternative Port</h3>
+
+                    <p class="strategy-description">
+                        The primary shipping route is experiencing severe
+                        congestion. Divert the shipment through an
+                        alternative port to prevent further delays.
+                    </p>
+
+                    <div class="strategy-metrics">
+
+                        <div>
+                            <span>Shipment ID</span>
+                            <strong>SH-2048</strong>
+                        </div>
+
+                        <div>
+                            <span>Estimated Delay Avoided</span>
+                            <strong class="lime-text">4–6 Days</strong>
+                        </div>
+
+                        <div>
+                            <span>AI Confidence</span>
+                            <strong>96.4%</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="recommendation-bottom">
+                        <span class="impact-tag high-impact">HIGH IMPACT</span>
+                        <button class="view-button" data-plan="route">
+                            View Recovery Plan
+                            <i data-lucide="arrow-up-right"></i>
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <!-- CARD 2 -->
+                <article class="recommendation-card" data-priority="critical">
+
+                    <div class="card-top">
+                        <div class="strategy-icon purple-icon">
+                            <i data-lucide="factory"></i>
+                        </div>
+
+                        <span class="priority critical">CRITICAL PRIORITY</span>
+                    </div>
+
+                    <div class="strategy-category">SUPPLIER RECOVERY</div>
+
+                    <h3>Activate an Alternative Supplier</h3>
+
+                    <p class="strategy-description">
+                        The primary supplier shows signs of operational
+                        failure. Activate a verified backup supplier
+                        to maintain production continuity.
+                    </p>
+
+                    <div class="strategy-metrics">
+
+                        <div>
+                            <span>Supplier ID</span>
+                            <strong>SUP-1024</strong>
+                        </div>
+
+                        <div>
+                            <span>Estimated Recovery</span>
+                            <strong class="lime-text">3–5 Days</strong>
+                        </div>
+
+                        <div>
+                            <span>AI Confidence</span>
+                            <strong>93.7%</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="recommendation-bottom">
+                        <span class="impact-tag high-impact">HIGH IMPACT</span>
+                        <button class="view-button" data-plan="supplier">
+                            View Recovery Plan
+                            <i data-lucide="arrow-up-right"></i>
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <!-- CARD 3 -->
+                <article class="recommendation-card" data-priority="high">
+
+                    <div class="card-top">
+                        <div class="strategy-icon blue-icon">
+                            <i data-lucide="truck"></i>
+                        </div>
+
+                        <span class="priority high">HIGH PRIORITY</span>
+                    </div>
+
+                    <div class="strategy-category">TRANSPORT RECOVERY</div>
+
+                    <h3>Switch to an Alternative Transport Mode</h3>
+
+                    <p class="strategy-description">
+                        Air freight is recommended for urgent inventory
+                        to reduce delivery time and prevent stock shortages.
+                    </p>
+
+                    <div class="strategy-metrics">
+
+                        <div>
+                            <span>Shipment ID</span>
+                            <strong>SH-2091</strong>
+                        </div>
+
+                        <div>
+                            <span>Estimated Time Saved</span>
+                            <strong class="lime-text">5 Days</strong>
+                        </div>
+
+                        <div>
+                            <span>AI Confidence</span>
+                            <strong>91.2%</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="recommendation-bottom">
+                        <span class="impact-tag medium-impact">MEDIUM IMPACT</span>
+                        <button class="view-button" data-plan="transport">
+                            View Recovery Plan
+                            <i data-lucide="arrow-up-right"></i>
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <!-- CARD 4 -->
+                <article class="recommendation-card" data-priority="high">
+
+                    <div class="card-top">
+                        <div class="strategy-icon lime-icon">
+                            <i data-lucide="boxes"></i>
+                        </div>
+
+                        <span class="priority high">HIGH PRIORITY</span>
+                    </div>
+
+                    <div class="strategy-category">INVENTORY RECOVERY</div>
+
+                    <h3>Redistribute Inventory Across Warehouses</h3>
+
+                    <p class="strategy-description">
+                        Low stock levels detected at the Chennai warehouse.
+                        Transfer available inventory from nearby warehouses
+                        to prevent product shortages.
+                    </p>
+
+                    <div class="strategy-metrics">
+
+                        <div>
+                            <span>Warehouse</span>
+                            <strong>WH-CHN-01</strong>
+                        </div>
+
+                        <div>
+                            <span>Stock Recovery</span>
+                            <strong class="lime-text">850 Units</strong>
+                        </div>
+
+                        <div>
+                            <span>AI Confidence</span>
+                            <strong>89.6%</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="recommendation-bottom">
+                        <span class="impact-tag high-impact">HIGH IMPACT</span>
+                        <button class="view-button" data-plan="inventory">
+                            View Recovery Plan
+                            <i data-lucide="arrow-up-right"></i>
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <!-- CARD 5 -->
+                <article class="recommendation-card" data-priority="medium">
+
+                    <div class="card-top">
+                        <div class="strategy-icon yellow-icon">
+                            <i data-lucide="cloud-sun"></i>
+                        </div>
+
+                        <span class="priority medium">MEDIUM PRIORITY</span>
+                    </div>
+
+                    <div class="strategy-category">WEATHER MITIGATION</div>
+
+                    <h3>Adjust Delivery Schedule Due to Weather Risk</h3>
+
+                    <p class="strategy-description">
+                        Severe weather conditions are expected along the
+                        existing route. Reschedule transportation to
+                        minimize weather-related disruptions.
+                    </p>
+
+                    <div class="strategy-metrics">
+
+                        <div>
+                            <span>Shipment ID</span>
+                            <strong>SH-2156</strong>
+                        </div>
+
+                        <div>
+                            <span>Risk Reduction</span>
+                            <strong class="lime-text">72%</strong>
+                        </div>
+
+                        <div>
+                            <span>AI Confidence</span>
+                            <strong>87.5%</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="recommendation-bottom">
+                        <span class="impact-tag medium-impact">MEDIUM IMPACT</span>
+                        <button class="view-button" data-plan="weather">
+                            View Recovery Plan
+                            <i data-lucide="arrow-up-right"></i>
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <!-- CARD 6 -->
+                <article class="recommendation-card" data-priority="medium">
+
+                    <div class="card-top">
+                        <div class="strategy-icon purple-icon">
+                            <i data-lucide="wallet"></i>
+                        </div>
+
+                        <span class="priority medium">MEDIUM PRIORITY</span>
+                    </div>
+
+                    <div class="strategy-category">COST OPTIMIZATION</div>
+
+                    <h3>Consolidate Shipments to Reduce Logistics Costs</h3>
+
+                    <p class="strategy-description">
+                        Combine compatible shipments on a shared transport
+                        route to reduce transportation costs and improve
+                        delivery efficiency.
+                    </p>
+
+                    <div class="strategy-metrics">
+
+                        <div>
+                            <span>Shipment Group</span>
+                            <strong>GRP-302</strong>
+                        </div>
+
+                        <div>
+                            <span>Estimated Savings</span>
+                            <strong class="lime-text">₹42,000</strong>
+                        </div>
+
+                        <div>
+                            <span>AI Confidence</span>
+                            <strong>90.1%</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="recommendation-bottom">
+                        <span class="impact-tag medium-impact">MEDIUM IMPACT</span>
+                        <button class="view-button" data-plan="cost">
+                            View Recovery Plan
+                            <i data-lucide="arrow-up-right"></i>
+                        </button>
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- BOTTOM ANALYTICS -->
+            <div class="analytics-grid">
+
+                <!-- PERFORMANCE -->
+                <div class="panel performance-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Recovery Performance</h3>
+                            <p>Monthly recovery effectiveness</p>
+                        </div>
+
+                        <span class="panel-badge">THIS MONTH</span>
+                    </div>
+
+                    <div class="performance-content">
+
+                        <div class="progress-circle">
+                            <div class="circle-inner">
+                                <strong>84%</strong>
+                                <span>Success Rate</span>
+                            </div>
+                        </div>
+
+                        <div class="performance-stats">
+
+                            <div class="performance-row">
+                                <span class="legend-dot lime-dot"></span>
+                                <span>Successfully Recovered</span>
+                                <strong>18</strong>
+                            </div>
+
+                            <div class="performance-row">
+                                <span class="legend-dot blue-dot"></span>
+                                <span>In Progress</span>
+                                <strong>04</strong>
+                            </div>
+
+                            <div class="performance-row">
+                                <span class="legend-dot red-dot"></span>
+                                <span>Unresolved</span>
+                                <strong>02</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FINANCIAL IMPACT -->
+                <div class="panel financial-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Financial Impact Analysis</h3>
+                            <p>Estimated recovery value</p>
+                        </div>
+
+                        <i data-lucide="chart-no-axes-combined"
+                           class="panel-icon"></i>
+                    </div>
+
+                    <div class="financial-main">
+                        <span>Potential Financial Savings</span>
+                        <h2>₹8,45,000</h2>
+                        <span class="positive">+18.2% compared to last month</span>
+                    </div>
+
+                    <div class="financial-bars">
+
+                        <div class="financial-bar-item">
+                            <div class="bar-label">
+                                <span>Prevented Losses</span>
+                                <strong>₹5.20L</strong>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill fill-lime" style="width: 85%"></div>
+                            </div>
+                        </div>
+
+                        <div class="financial-bar-item">
+                            <div class="bar-label">
+                                <span>Transport Savings</span>
+                                <strong>₹2.10L</strong>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill fill-blue" style="width: 55%"></div>
+                            </div>
+                        </div>
+
+                        <div class="financial-bar-item">
+                            <div class="bar-label">
+                                <span>Inventory Savings</span>
+                                <strong>₹1.15L</strong>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill fill-purple" style="width: 35%"></div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <footer class="page-footer">
+                <span>© 2026 Syntrix AI. All rights reserved.</span>
+                <span>
+                    <span class="status-dot"></span>
+                    Recovery Intelligence Engine Active
+                </span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- RECOVERY PLAN MODAL -->
+<div class="modal-overlay" id="planModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <span class="eyebrow">AI GENERATED ACTION PLAN</span>
+                <h2 id="modalTitle">Recovery Strategy</h2>
+            </div>
+
+            <button class="close-modal" id="closeModal">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <p class="modal-description" id="modalDescription"></p>
+
+        <div class="modal-confidence">
+            <span>AI Recommendation Confidence</span>
+            <strong id="modalConfidence">96.4%</strong>
+        </div>
+
+        <h4>Recommended Recovery Steps</h4>
+
+        <div class="recovery-steps" id="recoverySteps"></div>
+
+        <div class="modal-note">
+            <i data-lucide="info"></i>
+            This is an AI-generated demonstration plan.
+            Review and approve actions before implementation.
+        </div>
+
+        <div class="modal-actions">
+            <button class="outline-button" id="cancelModal">Close</button>
+            <button class="primary-button" id="applyStrategy">
+                <i data-lucide="check-circle"></i>
+                Approve Strategy
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+    <i data-lucide="check-circle"></i>
+    <span id="toastMessage">Action completed successfully.</span>
+</div>
+
+
+<script src="js/ai-recovery-recommendations.js"></script>
+
+<script src="js/menu.js"></script>
+</body>
+</html>

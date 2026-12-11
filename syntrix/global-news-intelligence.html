@@ -1,0 +1,802 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global News Intelligence | Syntrix</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global-news-intelligence.css">
+    <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+    <div id="syntrix-menu-container"></div>
+
+<div class="app-container">
+
+    <!-- MAIN AREA -->
+    <main class="main-area">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Intelligence</span>
+                <span class="breadcrumb-arrow">/</span>
+                <strong>Global News Intelligence</strong>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="live-status">
+                    <span class="status-dot"></span>
+                    LIVE MONITORING
+                </div>
+
+                <button class="icon-button notification-button" aria-label="Notifications">
+                    ♧
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="profile">
+                    <div class="avatar">AD</div>
+                    <div class="profile-info">
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                    <span class="profile-arrow">⌄</span>
+                </div>
+
+            </div>
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <!-- PAGE HEADER -->
+            <div class="page-header">
+
+                <div>
+                    <div class="eyebrow">
+                        <span class="eyebrow-line"></span>
+                        GLOBAL EVENT MONITORING
+                    </div>
+
+                    <h1>Global News <span>Intelligence</span></h1>
+
+                    <p>
+                        Monitor worldwide events, uncover emerging threats,
+                        and understand their impact on your supply chain.
+                    </p>
+                </div>
+
+                <div class="header-actions">
+                    <div class="last-updated">
+                        <span class="update-dot"></span>
+                        <span id="lastUpdated">Updated just now</span>
+                    </div>
+
+                    <button class="primary-button" id="refreshButton">
+                        <span id="refreshIcon">↻</span>
+                        Refresh Intelligence
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">TOTAL NEWS ANALYZED</span>
+                        <div class="stat-icon blue-icon">▤</div>
+                    </div>
+                    <div class="stat-value" id="totalNews">1,284</div>
+                    <div class="stat-bottom">
+                        <span class="stat-positive">+12.8%</span>
+                        <span>vs previous period</span>
+                    </div>
+                    <div class="stat-line blue-line"></div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">CRITICAL EVENTS</span>
+                        <div class="stat-icon red-icon">⚠</div>
+                    </div>
+                    <div class="stat-value">08</div>
+                    <div class="stat-bottom">
+                        <span class="stat-danger">Requires attention</span>
+                    </div>
+                    <div class="stat-line red-line"></div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">HIGH RISK NEWS</span>
+                        <div class="stat-icon yellow-icon">◈</div>
+                    </div>
+                    <div class="stat-value">24</div>
+                    <div class="stat-bottom">
+                        <span class="stat-warning">Potential disruptions</span>
+                    </div>
+                    <div class="stat-line yellow-line"></div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">AFFECTED REGIONS</span>
+                        <div class="stat-icon purple-icon">◎</div>
+                    </div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-bottom">
+                        <span class="stat-neutral">Across global markets</span>
+                    </div>
+                    <div class="stat-line purple-line"></div>
+                </div>
+
+            </div>
+
+
+            <!-- AI OVERVIEW -->
+            <div class="ai-overview">
+
+                <div class="ai-overview-left">
+
+                    <div class="ai-badge">
+                        <span>✧</span> AI INTELLIGENCE SUMMARY
+                    </div>
+
+                    <h2>Global Supply Chain Situation</h2>
+
+                    <p>
+                        AI analysis has identified multiple emerging events
+                        that may affect international logistics, supplier
+                        operations and transportation networks.
+                    </p>
+
+                    <div class="ai-highlights">
+                        <div>
+                            <span class="highlight-dot red-dot"></span>
+                            <strong>Critical:</strong> 8 events
+                        </div>
+
+                        <div>
+                            <span class="highlight-dot yellow-dot"></span>
+                            <strong>High:</strong> 24 events
+                        </div>
+
+                        <div>
+                            <span class="highlight-dot green-dot"></span>
+                            <strong>Moderate / Low:</strong> 46 events
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="ai-score">
+                    <div class="score-ring">
+                        <div class="score-inner">
+                            <strong>78<span>/100</span></strong>
+                            <small>RISK INDEX</small>
+                        </div>
+                    </div>
+                    <div class="score-caption">Elevated global risk</div>
+                    <div class="score-description">Illustrative demo score</div>
+                </div>
+
+            </div>
+
+
+            <!-- NEWS INTELLIGENCE SECTION -->
+            <div class="section-heading">
+                <div>
+                    <h2>News Intelligence Feed</h2>
+                    <p>AI-analyzed global events and supply chain impact</p>
+                </div>
+
+                <div class="feed-label">
+                    <span class="status-dot"></span>
+                    MONITORING FEED
+                </div>
+            </div>
+
+
+            <!-- FILTERS -->
+            <div class="filter-panel">
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="text" id="newsSearch"
+                           placeholder="Search news, regions, keywords...">
+                    <kbd>⌘ K</kbd>
+                </div>
+
+                <div class="filter-buttons" id="categoryFilters">
+                    <button class="filter-btn selected" data-category="All">All News</button>
+                    <button class="filter-btn" data-category="Geopolitical">Geopolitical</button>
+                    <button class="filter-btn" data-category="Logistics">Logistics</button>
+                    <button class="filter-btn" data-category="Weather">Weather</button>
+                    <button class="filter-btn" data-category="Trade">Trade</button>
+                    <button class="filter-btn" data-category="Supplier">Supplier</button>
+                    <button class="filter-btn" data-category="Economy">Economy</button>
+                </div>
+
+            </div>
+
+
+            <!-- NEWS LAYOUT -->
+            <div class="news-layout">
+
+                <!-- NEWS FEED -->
+                <div class="news-feed">
+
+                    <div class="feed-top">
+                        <div>
+                            <h3>Latest Intelligence</h3>
+                            <span id="resultCount">Showing 6 intelligence reports</span>
+                        </div>
+
+                        <select id="riskFilter" class="risk-select">
+                            <option value="All">All Risk Levels</option>
+                            <option value="Critical">Critical</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+
+
+                    <div id="newsContainer">
+
+                        <!-- NEWS 1 -->
+                        <article class="news-card" data-category="Logistics" data-risk="Critical">
+
+                            <div class="news-card-top">
+                                <div class="news-source">
+                                    <span class="source-icon logistics-source">L</span>
+                                    <div>
+                                        <strong>Global Logistics Monitor</strong>
+                                        <small>Logistics • 18 min ago</small>
+                                    </div>
+                                </div>
+                                <span class="risk-badge critical">CRITICAL</span>
+                            </div>
+
+                            <h3>Major Port Congestion Threatens International Shipping Operations</h3>
+
+                            <p class="news-description">
+                                A hypothetical port congestion event is affecting
+                                cargo movement and may create delays across
+                                connected shipping routes.
+                            </p>
+
+                            <div class="news-ai-box">
+                                <div class="ai-box-heading">
+                                    <span>✧ AI ANALYSIS</span>
+                                    <span class="confidence">96% confidence</span>
+                                </div>
+                                <p>
+                                    Potential impact on shipment schedules,
+                                    delivery commitments and inventory availability.
+                                    Alternative routing may be required.
+                                </p>
+                            </div>
+
+                            <div class="impact-tags">
+                                <span>Shipping Delays</span>
+                                <span>Port Operations</span>
+                                <span>Inventory Risk</span>
+                            </div>
+
+                            <div class="news-card-footer">
+                                <span class="region">◎ Asia-Pacific Region</span>
+                                <button class="details-btn" data-news="0">
+                                    View Analysis <span>→</span>
+                                </button>
+                            </div>
+
+                        </article>
+
+
+                        <!-- NEWS 2 -->
+                        <article class="news-card" data-category="Geopolitical" data-risk="High">
+
+                            <div class="news-card-top">
+                                <div class="news-source">
+                                    <span class="source-icon geopolitical-source">G</span>
+                                    <div>
+                                        <strong>World Affairs Intelligence</strong>
+                                        <small>Geopolitical • 42 min ago</small>
+                                    </div>
+                                </div>
+                                <span class="risk-badge high">HIGH RISK</span>
+                            </div>
+
+                            <h3>Regional Political Tensions Raise Concerns Over Trade Routes</h3>
+
+                            <p class="news-description">
+                                A simulated geopolitical development may affect
+                                cross-border transportation and international
+                                trade activities.
+                            </p>
+
+                            <div class="news-ai-box">
+                                <div class="ai-box-heading">
+                                    <span>✧ AI ANALYSIS</span>
+                                    <span class="confidence">91% confidence</span>
+                                </div>
+                                <p>
+                                    Possible transportation uncertainty,
+                                    increased insurance costs and longer
+                                    transit times.
+                                </p>
+                            </div>
+
+                            <div class="impact-tags">
+                                <span>Trade Routes</span>
+                                <span>Transportation</span>
+                                <span>Cost Impact</span>
+                            </div>
+
+                            <div class="news-card-footer">
+                                <span class="region">◎ Middle East Region</span>
+                                <button class="details-btn" data-news="1">
+                                    View Analysis <span>→</span>
+                                </button>
+                            </div>
+
+                        </article>
+
+
+                        <!-- NEWS 3 -->
+                        <article class="news-card" data-category="Weather" data-risk="High">
+
+                            <div class="news-card-top">
+                                <div class="news-source">
+                                    <span class="source-icon weather-source">W</span>
+                                    <div>
+                                        <strong>Climate Risk Intelligence</strong>
+                                        <small>Weather • 1 hour ago</small>
+                                    </div>
+                                </div>
+                                <span class="risk-badge high">HIGH RISK</span>
+                            </div>
+
+                            <h3>Severe Weather Conditions May Disrupt Regional Cargo Transportation</h3>
+
+                            <p class="news-description">
+                                A sample extreme weather alert indicates
+                                potential interruptions to road and sea
+                                transportation networks.
+                            </p>
+
+                            <div class="news-ai-box">
+                                <div class="ai-box-heading">
+                                    <span>✧ AI ANALYSIS</span>
+                                    <span class="confidence">89% confidence</span>
+                                </div>
+                                <p>
+                                    Potential delivery delays and temporary
+                                    transportation restrictions. Monitor
+                                    affected routes.
+                                </p>
+                            </div>
+
+                            <div class="impact-tags">
+                                <span>Extreme Weather</span>
+                                <span>Route Disruption</span>
+                                <span>Delivery Delay</span>
+                            </div>
+
+                            <div class="news-card-footer">
+                                <span class="region">◎ Southeast Asia</span>
+                                <button class="details-btn" data-news="2">
+                                    View Analysis <span>→</span>
+                                </button>
+                            </div>
+
+                        </article>
+
+
+                        <!-- NEWS 4 -->
+                        <article class="news-card" data-category="Trade" data-risk="Medium">
+
+                            <div class="news-card-top">
+                                <div class="news-source">
+                                    <span class="source-icon trade-source">T</span>
+                                    <div>
+                                        <strong>International Trade Watch</strong>
+                                        <small>Trade • 2 hours ago</small>
+                                    </div>
+                                </div>
+                                <span class="risk-badge medium">MEDIUM RISK</span>
+                            </div>
+
+                            <h3>New Import Regulations Could Increase Cross-Border Processing Time</h3>
+
+                            <p class="news-description">
+                                A demonstration trade policy update may
+                                introduce additional documentation and
+                                customs clearance requirements.
+                            </p>
+
+                            <div class="news-ai-box">
+                                <div class="ai-box-heading">
+                                    <span>✧ AI ANALYSIS</span>
+                                    <span class="confidence">87% confidence</span>
+                                </div>
+                                <p>
+                                    Possible customs delays and additional
+                                    administrative costs for import-dependent
+                                    businesses.
+                                </p>
+                            </div>
+
+                            <div class="impact-tags">
+                                <span>Import Regulations</span>
+                                <span>Customs</span>
+                            </div>
+
+                            <div class="news-card-footer">
+                                <span class="region">◎ Global Trade</span>
+                                <button class="details-btn" data-news="3">
+                                    View Analysis <span>→</span>
+                                </button>
+                            </div>
+
+                        </article>
+
+
+                        <!-- NEWS 5 -->
+                        <article class="news-card" data-category="Supplier" data-risk="Medium">
+
+                            <div class="news-card-top">
+                                <div class="news-source">
+                                    <span class="source-icon supplier-source">S</span>
+                                    <div>
+                                        <strong>Supplier Risk Network</strong>
+                                        <small>Supplier • 3 hours ago</small>
+                                    </div>
+                                </div>
+                                <span class="risk-badge medium">MEDIUM RISK</span>
+                            </div>
+
+                            <h3>Manufacturing Disruption Raises Concerns About Component Availability</h3>
+
+                            <p class="news-description">
+                                A hypothetical manufacturing interruption
+                                could affect the availability of selected
+                                industrial components.
+                            </p>
+
+                            <div class="news-ai-box">
+                                <div class="ai-box-heading">
+                                    <span>✧ AI ANALYSIS</span>
+                                    <span class="confidence">84% confidence</span>
+                                </div>
+                                <p>
+                                    Monitor supplier delivery performance
+                                    and review alternative sourcing options
+                                    to reduce dependency.
+                                </p>
+                            </div>
+
+                            <div class="impact-tags">
+                                <span>Supplier Risk</span>
+                                <span>Raw Materials</span>
+                            </div>
+
+                            <div class="news-card-footer">
+                                <span class="region">◎ East Asia</span>
+                                <button class="details-btn" data-news="4">
+                                    View Analysis <span>→</span>
+                                </button>
+                            </div>
+
+                        </article>
+
+
+                        <!-- NEWS 6 -->
+                        <article class="news-card" data-category="Economy" data-risk="Low">
+
+                            <div class="news-card-top">
+                                <div class="news-source">
+                                    <span class="source-icon economy-source">E</span>
+                                    <div>
+                                        <strong>Global Economic Intelligence</strong>
+                                        <small>Economy • 5 hours ago</small>
+                                    </div>
+                                </div>
+                                <span class="risk-badge low">LOW RISK</span>
+                            </div>
+
+                            <h3>Changes in Global Fuel Prices May Influence Transportation Expenses</h3>
+
+                            <p class="news-description">
+                                A sample economic update highlights possible
+                                changes in fuel expenses and transportation
+                                operating costs.
+                            </p>
+
+                            <div class="news-ai-box">
+                                <div class="ai-box-heading">
+                                    <span>✧ AI ANALYSIS</span>
+                                    <span class="confidence">82% confidence</span>
+                                </div>
+                                <p>
+                                    Review transportation budgets and
+                                    monitor fuel-sensitive shipping
+                                    contracts.
+                                </p>
+                            </div>
+
+                            <div class="impact-tags">
+                                <span>Fuel Prices</span>
+                                <span>Operating Costs</span>
+                            </div>
+
+                            <div class="news-card-footer">
+                                <span class="region">◎ Global Markets</span>
+                                <button class="details-btn" data-news="5">
+                                    View Analysis <span>→</span>
+                                </button>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <div id="emptyState" class="empty-state" hidden>
+                        <div>⌕</div>
+                        <h3>No matching intelligence found</h3>
+                        <p>Try another keyword or change your filters.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT SIDEBAR (PRESERVED) -->
+                <aside class="intelligence-sidebar">
+
+                    <!-- CATEGORY BREAKDOWN -->
+                    <div class="side-panel">
+                        <div class="side-panel-header">
+                            <div>
+                                <h3>Risk Distribution</h3>
+                                <p>News by risk classification</p>
+                            </div>
+                            <span class="panel-icon">◈</span>
+                        </div>
+
+                        <div class="risk-distribution">
+
+                            <div class="risk-row">
+                                <div class="risk-row-top">
+                                    <span><i class="legend critical-legend"></i>Critical</span>
+                                    <strong>08</strong>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill critical-fill" style="width:10%"></div>
+                                </div>
+                            </div>
+
+                            <div class="risk-row">
+                                <div class="risk-row-top">
+                                    <span><i class="legend high-legend"></i>High</span>
+                                    <strong>24</strong>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill high-fill" style="width:31%"></div>
+                                </div>
+                            </div>
+
+                            <div class="risk-row">
+                                <div class="risk-row-top">
+                                    <span><i class="legend medium-legend"></i>Medium</span>
+                                    <strong>32</strong>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill medium-fill" style="width:41%"></div>
+                                </div>
+                            </div>
+
+                            <div class="risk-row">
+                                <div class="risk-row-top">
+                                    <span><i class="legend low-legend"></i>Low</span>
+                                    <strong>14</strong>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill low-fill" style="width:18%"></div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="distribution-footer">
+                            <span>78 classified events</span>
+                            <span class="live-mini">● DEMO DATA</span>
+                        </div>
+                    </div>
+
+
+                    <!-- AFFECTED REGIONS -->
+                    <div class="side-panel">
+                        <div class="side-panel-header">
+                            <div>
+                                <h3>Regional Risk Overview</h3>
+                                <p>Potentially affected regions</p>
+                            </div>
+                            <span class="panel-icon">◎</span>
+                        </div>
+
+                        <div class="region-list">
+
+                            <div class="region-item">
+                                <div class="region-flag">🌏</div>
+                                <div class="region-info">
+                                    <strong>Asia-Pacific</strong>
+                                    <small>12 detected events</small>
+                                </div>
+                                <span class="region-risk high-text">High</span>
+                            </div>
+
+                            <div class="region-item">
+                                <div class="region-flag">🌍</div>
+                                <div class="region-info">
+                                    <strong>Europe</strong>
+                                    <small>08 detected events</small>
+                                </div>
+                                <span class="region-risk medium-text">Medium</span>
+                            </div>
+
+                            <div class="region-item">
+                                <div class="region-flag">🌎</div>
+                                <div class="region-info">
+                                    <strong>North America</strong>
+                                    <small>06 detected events</small>
+                                </div>
+                                <span class="region-risk medium-text">Medium</span>
+                            </div>
+
+                            <div class="region-item">
+                                <div class="region-flag">🌍</div>
+                                <div class="region-info">
+                                    <strong>Middle East</strong>
+                                    <small>09 detected events</small>
+                                </div>
+                                <span class="region-risk critical-text">Critical</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <!-- AI INSIGHTS -->
+                    <div class="side-panel insight-panel">
+
+                        <div class="side-panel-header">
+                            <div>
+                                <h3>AI Key Insights</h3>
+                                <p>Important intelligence findings</p>
+                            </div>
+                            <span class="insight-sparkle">✧</span>
+                        </div>
+
+                        <div class="insight-item">
+                            <span class="insight-number">01</span>
+                            <div>
+                                <strong>Logistics Vulnerability</strong>
+                                <p>Port and route disruptions could affect delivery schedules.</p>
+                            </div>
+                        </div>
+
+                        <div class="insight-item">
+                            <span class="insight-number">02</span>
+                            <div>
+                                <strong>Supplier Dependency</strong>
+                                <p>Review critical suppliers and identify alternative sources.</p>
+                            </div>
+                        </div>
+
+                        <div class="insight-item">
+                            <span class="insight-number">03</span>
+                            <div>
+                                <strong>Trade Uncertainty</strong>
+                                <p>Monitor policy changes that may affect international sourcing.</p>
+                            </div>
+                        </div>
+
+                        <div class="insight-footer">
+                            <span>✧ AI GENERATED INSIGHTS</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- AI ENGINE STATUS -->
+                    <div class="engine-status-panel">
+                        <div class="engine-icon">✧</div>
+                        <div class="engine-info">
+                            <strong>AI News Intelligence</strong>
+                            <span><i class="status-dot"></i> Engine operational</span>
+                        </div>
+                        <span class="engine-version">v1.0</span>
+                    </div>
+
+                </aside>
+
+            </div>
+
+            <footer class="page-footer">
+                <span>© 2026 SYNTRIX. ALL RIGHTS RESERVED.</span>
+                <span>POWERED BY SYNTRIX AI INTELLIGENCE</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- NEWS DETAILS MODAL -->
+<div class="modal-overlay" id="newsModal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <div>
+                <span class="modal-eyebrow">AI NEWS INTELLIGENCE REPORT</span>
+                <h2 id="modalTitle">News Analysis</h2>
+            </div>
+            <button class="modal-close" id="closeModal">×</button>
+        </div>
+
+        <div class="modal-body">
+
+            <div class="modal-meta">
+                <span id="modalCategory">Category</span>
+                <span id="modalRisk" class="risk-badge high">HIGH RISK</span>
+            </div>
+
+            <div class="modal-section">
+                <h4>Event Description</h4>
+                <p id="modalDescription"></p>
+            </div>
+
+            <div class="modal-section modal-ai">
+                <h4>✧ AI Impact Assessment</h4>
+                <p id="modalImpact"></p>
+            </div>
+
+            <div class="modal-section">
+                <h4>Potential Supply Chain Effects</h4>
+                <ul id="modalEffects"></ul>
+            </div>
+
+            <div class="modal-section">
+                <h4>Recommended Actions</h4>
+                <ul id="modalActions"></ul>
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+            <span>✧ SYNTRIX AI ANALYSIS</span>
+            <button class="primary-button" id="modalDone">Close Report</button>
+        </div>
+
+    </div>
+</div>
+
+
+<script src="js/global-news-intelligence.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>

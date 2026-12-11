@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Supply Chain Chatbot | Syntrix</title>
+
+    <link rel="stylesheet" href="css/ai-supply-chain-chatbot.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div id="syntrix-menu-container"></div>
+
+<div class="app-container">
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <div class="breadcrumb">
+                        AI INTELLIGENCE / AI ASSISTANT
+                    </div>
+
+                    <h2>AI Supply Chain Chatbot</h2>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="live-status">
+                    <span class="status-dot"></span>
+                    AI ASSISTANT ACTIVE
+                </div>
+
+                <button class="icon-button"
+                    id="notificationButton"
+                    aria-label="Notifications">
+                    <i data-lucide="bell"></i>
+                    <span class="bell-dot"></span>
+                </button>
+
+                <div class="top-avatar">SA</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <!-- INTRO -->
+            <div class="page-intro">
+
+                <div>
+
+                    <div class="eyebrow">
+                        <i data-lucide="sparkles"></i>
+                        SYNTRIX AI ASSISTANT
+                    </div>
+
+                    <h1>Your intelligent <span>supply chain partner.</span></h1>
+
+                    <p>
+                        Ask questions, understand operational risks,
+                        analyze supply chain information and explore
+                        intelligent recommendations through one AI assistant.
+                    </p>
+
+                </div>
+
+                <button class="new-chat-button" id="newChatButton">
+                    <i data-lucide="plus"></i>
+                    New Conversation
+                </button>
+
+            </div>
+
+
+            <!-- CHAT LAYOUT -->
+            <div class="chat-layout">
+
+                <!-- CHAT SIDEBAR -->
+                <aside class="chat-sidebar">
+
+                    <button class="new-conversation" id="sidebarNewChat">
+                        <i data-lucide="plus"></i>
+                        New Chat
+                    </button>
+
+                    <div class="history-heading">
+                        <span>RECENT CONVERSATIONS</span>
+                        <i data-lucide="history"></i>
+                    </div>
+
+                    <div class="conversation-list" id="conversationList">
+
+                        <button class="conversation-item selected">
+                            <i data-lucide="message-square"></i>
+                            <span>Shipment delay analysis</span>
+                        </button>
+
+                        <button class="conversation-item">
+                            <i data-lucide="message-square"></i>
+                            <span>Supplier performance</span>
+                        </button>
+
+                        <button class="conversation-item">
+                            <i data-lucide="message-square"></i>
+                            <span>Inventory risk overview</span>
+                        </button>
+
+                        <button class="conversation-item">
+                            <i data-lucide="message-square"></i>
+                            <span>Financial risk assessment</span>
+                        </button>
+
+                    </div>
+
+                    <div class="chat-sidebar-bottom">
+
+                        <div class="sidebar-tip">
+                            <div class="tip-icon">
+                                <i data-lucide="lightbulb"></i>
+                            </div>
+
+                            <div>
+                                <strong>AI Assistant Tip</strong>
+                                <p>
+                                    Ask specific questions to get
+                                    more useful supply chain insights.
+                                </p>
+                            </div>
+                        </div>
+
+                        <button class="clear-history" id="clearHistoryButton">
+                            <i data-lucide="trash-2"></i>
+                            Clear current conversation
+                        </button>
+
+                    </div>
+
+                </aside>
+
+
+                <!-- CHAT MAIN -->
+                <section class="chat-main">
+
+                    <!-- CHAT HEADER -->
+                    <div class="chat-header">
+
+                        <div class="assistant-identity">
+
+                            <div class="assistant-avatar">
+                                <i data-lucide="bot"></i>
+                                <span class="avatar-online"></span>
+                            </div>
+
+                            <div>
+                                <h3>Syntrix AI Assistant</h3>
+
+                                <span class="assistant-status">
+                                    <span class="status-dot"></span>
+                                    Online · Ready to assist
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <div class="chat-header-actions">
+
+                            <span class="model-label">
+                                <i data-lucide="brain-circuit"></i>
+                                SUPPLY CHAIN AI
+                            </span>
+
+                            <button class="header-icon-button"
+                                id="chatOptionsButton"
+                                aria-label="Clear conversation"
+                                title="Clear conversation">
+                                <i data-lucide="refresh-ccw"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MESSAGE AREA -->
+                    <div class="messages-area" id="messagesArea">
+
+                        <!-- WELCOME SCREEN -->
+                        <div class="welcome-screen" id="welcomeScreen">
+
+                            <div class="welcome-glow"></div>
+
+                            <div class="welcome-icon">
+                                <i data-lucide="bot"></i>
+                                <span></span>
+                            </div>
+
+                            <div class="welcome-eyebrow">
+                                YOUR SUPPLY CHAIN AI ASSISTANT
+                            </div>
+
+                            <h2>
+                                Hello! How can I help
+                                <span>you today?</span>
+                            </h2>
+
+                            <p>
+                                I'm your Syntrix AI assistant. I can help you
+                                understand shipments, suppliers, inventory,
+                                disruptions and financial risks.
+                            </p>
+
+
+                            <!-- QUICK PROMPTS -->
+                            <div class="suggestion-heading">
+                                <span>TRY ASKING ME</span>
+                                <span>QUICK PROMPTS</span>
+                            </div>
+
+                            <div class="suggestion-grid">
+
+                                <button class="suggestion-card"
+                                    data-prompt="Show me the current shipment status">
+                                    <span class="suggestion-icon blue">
+                                        <i data-lucide="truck"></i>
+                                    </span>
+
+                                    <span>
+                                        <strong>Shipment Status</strong>
+                                        <small>Check shipment progress and delays</small>
+                                    </span>
+
+                                    <i data-lucide="arrow-up-right"
+                                        class="suggestion-arrow"></i>
+                                </button>
+
+
+                                <button class="suggestion-card"
+                                    data-prompt="Which suppliers have the highest risk?">
+                                    <span class="suggestion-icon purple">
+                                        <i data-lucide="users"></i>
+                                    </span>
+
+                                    <span>
+                                        <strong>Supplier Risk</strong>
+                                        <small>Identify suppliers needing attention</small>
+                                    </span>
+
+                                    <i data-lucide="arrow-up-right"
+                                        class="suggestion-arrow"></i>
+                                </button>
+
+
+                                <button class="suggestion-card"
+                                    data-prompt="Analyze our inventory shortage risks">
+                                    <span class="suggestion-icon lime">
+                                        <i data-lucide="boxes"></i>
+                                    </span>
+
+                                    <span>
+                                        <strong>Inventory Analysis</strong>
+                                        <small>Explore stock and shortage risks</small>
+                                    </span>
+
+                                    <i data-lucide="arrow-up-right"
+                                        class="suggestion-arrow"></i>
+                                </button>
+
+
+                                <button class="suggestion-card"
+                                    data-prompt="What are the major financial risks in our supply chain?">
+                                    <span class="suggestion-icon yellow">
+                                        <i data-lucide="chart-no-axes-combined"></i>
+                                    </span>
+
+                                    <span>
+                                        <strong>Financial Insights</strong>
+                                        <small>Understand potential financial losses</small>
+                                    </span>
+
+                                    <i data-lucide="arrow-up-right"
+                                        class="suggestion-arrow"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- MESSAGES WILL APPEAR HERE -->
+
+                    </div>
+
+
+                    <!-- TYPING INDICATOR -->
+                    <div class="typing-area" id="typingArea">
+
+                        <div class="message-avatar ai-message-avatar">
+                            <i data-lucide="bot"></i>
+                        </div>
+
+                        <div class="typing-content">
+                            <span>Syntrix AI is thinking</span>
+
+                            <div class="typing-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- INPUT AREA -->
+                    <div class="chat-input-area">
+
+                        <div class="input-container">
+
+                            <textarea
+                                id="messageInput"
+                                rows="1"
+                                maxlength="1000"
+                                placeholder="Ask Syntrix AI anything about your supply chain..."
+                                aria-label="Type your message"></textarea>
+
+                            <div class="input-bottom">
+
+                                <div class="input-hints">
+                                    <i data-lucide="shield-check"></i>
+                                    AI-powered supply chain assistance
+                                </div>
+
+                                <div class="input-actions">
+
+                                    <span id="characterCount">0 / 1000</span>
+
+                                    <button class="send-button"
+                                        id="sendButton"
+                                        aria-label="Send message"
+                                        title="Send message">
+                                        <i data-lucide="arrow-up"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <p class="disclaimer">
+                            Syntrix AI can make mistakes. Verify important
+                            operational and financial information before acting.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- BOTTOM INFO -->
+            <div class="assistant-info-grid">
+
+                <div class="info-card">
+                    <div class="info-card-icon blue">
+                        <i data-lucide="database"></i>
+                    </div>
+
+                    <div>
+                        <strong>Supply Chain Knowledge</strong>
+                        <span>Shipment, supplier and inventory topics</span>
+                    </div>
+                </div>
+
+
+                <div class="info-card">
+                    <div class="info-card-icon lime">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+
+                    <div>
+                        <strong>Risk Intelligence</strong>
+                        <span>Disruption and financial risk guidance</span>
+                    </div>
+                </div>
+
+
+                <div class="info-card">
+                    <div class="info-card-icon purple">
+                        <i data-lucide="workflow"></i>
+                    </div>
+
+                    <div>
+                        <strong>Recovery Assistance</strong>
+                        <span>Mitigation and recovery suggestions</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <footer class="page-footer">
+
+                <span>© 2026 Syntrix AI. All rights reserved.</span>
+
+                <span>
+                    <span class="status-dot"></span>
+                    AI Assistant Interface Active
+                </span>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+
+    <i data-lucide="check-circle"></i>
+
+    <span id="toastMessage">Action completed.</span>
+
+</div>
+
+
+<script src="js/ai-supply-chain-chatbot.js"></script>
+
+<script src="js/menu.js"></script>
+</body>
+</html>

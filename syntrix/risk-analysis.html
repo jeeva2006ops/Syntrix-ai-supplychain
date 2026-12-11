@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Analysis | Syntrix</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/risk-analysis.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div id="syntrix-menu-container"></div>
+
+<div class="app-layout">
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <i data-lucide="chevron-right"></i>
+                <strong>Risk Analysis</strong>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="live-indicator">
+                    <span></span>
+                    System Live
+                </div>
+
+                <button class="icon-button" title="Notifications">
+                    <i data-lucide="bell"></i>
+                    <b></b>
+                </button>
+
+                <div class="top-avatar">SA</div>
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading">
+
+                <div>
+                    <div class="eyebrow">
+                        <span></span>
+                        INTELLIGENCE CENTER / RISK MONITORING
+                    </div>
+
+                    <h1>Risk <span>Analysis</span></h1>
+
+                    <p>
+                        Identify, evaluate and monitor potential threats
+                        across your supply chain.
+                    </p>
+                </div>
+
+                <div class="heading-actions">
+
+                    <div class="last-updated">
+                        <i data-lucide="clock-3"></i>
+                        <span>Last updated <strong id="lastUpdated">Just now</strong></span>
+                    </div>
+
+                    <button class="primary-button" id="runScanBtn">
+                        <i data-lucide="scan-search"></i>
+                        Run Risk Scan
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- SUMMARY CARDS -->
+            <div class="summary-grid">
+
+                <div class="summary-card overall-card">
+                    <div class="card-top">
+                        <span>OVERALL RISK SCORE</span>
+                        <div class="summary-icon lime-icon">
+                            <i data-lucide="shield-check"></i>
+                        </div>
+                    </div>
+
+                    <div class="score-row">
+                        <div class="score-number">68<span>/100</span></div>
+                        <span class="risk-badge high">Elevated Risk</span>
+                    </div>
+
+                    <div class="score-track">
+                        <span style="width:68%"></span>
+                    </div>
+
+                    <div class="card-foot">
+                        <span>Supply chain exposure level</span>
+                        <span class="trend negative">
+                            <i data-lucide="trending-up"></i> +8.4%
+                        </span>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-top">
+                        <span>CRITICAL RISKS</span>
+                        <div class="summary-icon red-icon">
+                            <i data-lucide="alert-octagon"></i>
+                        </div>
+                    </div>
+                    <div class="metric-number">08</div>
+                    <div class="card-foot">
+                        <span>Require immediate attention</span>
+                        <span class="trend negative">+2 today</span>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-top">
+                        <span>HIGH RISKS</span>
+                        <div class="summary-icon orange-icon">
+                            <i data-lucide="alert-triangle"></i>
+                        </div>
+                    </div>
+                    <div class="metric-number">14</div>
+                    <div class="card-foot">
+                        <span>Need priority monitoring</span>
+                        <span class="trend negative">+3 today</span>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-top">
+                        <span>RISKS RESOLVED</span>
+                        <div class="summary-icon blue-icon">
+                            <i data-lucide="shield-check"></i>
+                        </div>
+                    </div>
+                    <div class="metric-number">32</div>
+                    <div class="card-foot">
+                        <span>Successfully mitigated</span>
+                        <span class="trend positive">+12.5%</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ANALYTICS -->
+            <div class="analytics-grid">
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Risk Distribution</h3>
+                            <p>Breakdown of identified supply chain risks</p>
+                        </div>
+                        <span class="period-label">Current Overview</span>
+                    </div>
+
+                    <div class="distribution-content">
+
+                        <div class="donut-wrap">
+                            <div class="donut-chart">
+                                <div class="donut-center">
+                                    <strong>54</strong>
+                                    <span>Total Risks</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="legend">
+
+                            <div class="legend-item">
+                                <span class="legend-dot critical-dot"></span>
+                                <span>Critical</span>
+                                <strong>08</strong>
+                                <small>15%</small>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-dot high-dot"></span>
+                                <span>High</span>
+                                <strong>14</strong>
+                                <small>26%</small>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-dot medium-dot"></span>
+                                <span>Medium</span>
+                                <strong>19</strong>
+                                <small>35%</small>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-dot low-dot"></span>
+                                <span>Low</span>
+                                <strong>13</strong>
+                                <small>24%</small>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel category-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Risk by Category</h3>
+                            <p>Exposure across operational areas</p>
+                        </div>
+                        <span class="period-label">54 Identified</span>
+                    </div>
+
+                    <div class="category-bars">
+
+                        <div class="bar-item">
+                            <div class="bar-label">
+                                <span>Supplier Risk</span>
+                                <strong>82%</strong>
+                            </div>
+                            <div class="bar-track">
+                                <span class="bar-red" style="width:82%"></span>
+                            </div>
+                        </div>
+
+                        <div class="bar-item">
+                            <div class="bar-label">
+                                <span>Shipment Risk</span>
+                                <strong>68%</strong>
+                            </div>
+                            <div class="bar-track">
+                                <span class="bar-orange" style="width:68%"></span>
+                            </div>
+                        </div>
+
+                        <div class="bar-item">
+                            <div class="bar-label">
+                                <span>Weather Risk</span>
+                                <strong>56%</strong>
+                            </div>
+                            <div class="bar-track">
+                                <span class="bar-yellow" style="width:56%"></span>
+                            </div>
+                        </div>
+
+                        <div class="bar-item">
+                            <div class="bar-label">
+                                <span>Inventory Risk</span>
+                                <strong>43%</strong>
+                            </div>
+                            <div class="bar-track">
+                                <span class="bar-blue" style="width:43%"></span>
+                            </div>
+                        </div>
+
+                        <div class="bar-item">
+                            <div class="bar-label">
+                                <span>Geopolitical Risk</span>
+                                <strong>31%</strong>
+                            </div>
+                            <div class="bar-track">
+                                <span class="bar-purple" style="width:31%"></span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="category-note">
+                        <i data-lucide="info"></i>
+                        <span>Supplier risk currently shows the highest exposure.</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- AI INSIGHTS -->
+            <section class="ai-insights">
+
+                <div class="ai-glow"></div>
+
+                <div class="ai-insight-heading">
+                    <div class="ai-symbol">
+                        <i data-lucide="brain-circuit"></i>
+                    </div>
+
+                    <div>
+                        <span>POWERED BY SYNTRIX AI</span>
+                        <h3>AI Risk Intelligence Insights</h3>
+                    </div>
+
+                    <span class="ai-live">
+                        <span></span> ANALYSIS READY
+                    </span>
+                </div>
+
+                <div class="insight-grid">
+
+                    <div class="insight-item">
+                        <div class="insight-label">
+                            <span class="insight-dot red"></span>
+                            HIGH PRIORITY
+                        </div>
+
+                        <h4>Supplier Reliability Concern</h4>
+
+                        <p>
+                            Supplier SUP-104 shows declining delivery
+                            performance. Delays may affect upcoming
+                            production schedules.
+                        </p>
+
+                        <span class="insight-action">
+                            Suggested action: Review supplier performance
+                        </span>
+                    </div>
+
+                    <div class="insight-item">
+                        <div class="insight-label">
+                            <span class="insight-dot yellow"></span>
+                            MEDIUM PRIORITY
+                        </div>
+
+                        <h4>Shipment Delay Exposure</h4>
+
+                        <p>
+                            Weather conditions along a major shipping
+                            corridor may increase transportation delays.
+                        </p>
+
+                        <span class="insight-action">
+                            Suggested action: Evaluate alternative routes
+                        </span>
+                    </div>
+
+                    <div class="insight-item">
+                        <div class="insight-label">
+                            <span class="insight-dot purple"></span>
+                            AI RECOMMENDATION
+                        </div>
+
+                        <h4>Inventory Buffer Required</h4>
+
+                        <p>
+                            Review safety stock for critical components
+                            to reduce the possibility of production shortages.
+                        </p>
+
+                        <span class="insight-action">
+                            Suggested action: Review stock levels
+                        </span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- RISK REGISTER -->
+            <section class="panel risk-table-panel">
+
+                <div class="table-heading">
+                    <div>
+                        <h3>Identified Risk Register</h3>
+                        <p>Monitor and evaluate individual supply chain threats</p>
+                    </div>
+
+                    <button class="export-button" id="exportBtn">
+                        <i data-lucide="download"></i>
+                        Export Report
+                    </button>
+                </div>
+
+                <div class="table-controls">
+
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="riskSearch"
+                            placeholder="Search risks, suppliers or locations...">
+                    </div>
+
+                    <select id="severityFilter">
+                        <option value="all">All Severity</option>
+                        <option value="critical">Critical</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="supplier">Supplier</option>
+                        <option value="shipment">Shipment</option>
+                        <option value="weather">Weather</option>
+                        <option value="inventory">Inventory</option>
+                        <option value="geopolitical">Geopolitical</option>
+                    </select>
+
+                </div>
+
+                <div class="table-scroll">
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>RISK IDENTIFICATION</th>
+                                <th>CATEGORY</th>
+                                <th>PROBABILITY</th>
+                                <th>IMPACT</th>
+                                <th>SEVERITY</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="riskTableBody">
+
+                            <tr data-severity="critical" data-category="supplier">
+                                <td>
+                                    <div class="risk-name">
+                                        <span class="table-icon red-bg">
+                                            <i data-lucide="factory"></i>
+                                        </span>
+                                        <div>
+                                            <strong>Supplier Failure Risk</strong>
+                                            <small>SUP-104 · East Asia</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Supplier</td>
+                                <td>89%</td>
+                                <td>Severe</td>
+                                <td><span class="table-badge critical">Critical</span></td>
+                                <td><span class="status-text open">Open</span></td>
+                            </tr>
+
+                            <tr data-severity="critical" data-category="shipment">
+                                <td>
+                                    <div class="risk-name">
+                                        <span class="table-icon orange-bg">
+                                            <i data-lucide="ship"></i>
+                                        </span>
+                                        <div>
+                                            <strong>Port Congestion</strong>
+                                            <small>SHP-208 · Singapore</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Shipment</td>
+                                <td>84%</td>
+                                <td>Severe</td>
+                                <td><span class="table-badge critical">Critical</span></td>
+                                <td><span class="status-text monitoring">Monitoring</span></td>
+                            </tr>
+
+                            <tr data-severity="high" data-category="weather">
+                                <td>
+                                    <div class="risk-name">
+                                        <span class="table-icon yellow-bg">
+                                            <i data-lucide="cloud-lightning"></i>
+                                        </span>
+                                        <div>
+                                            <strong>Severe Weather Warning</strong>
+                                            <small>REG-032 · Pacific Ocean</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Weather</td>
+                                <td>72%</td>
+                                <td>High</td>
+                                <td><span class="table-badge high">High</span></td>
+                                <td><span class="status-text monitoring">Monitoring</span></td>
+                            </tr>
+
+                            <tr data-severity="high" data-category="inventory">
+                                <td>
+                                    <div class="risk-name">
+                                        <span class="table-icon blue-bg">
+                                            <i data-lucide="boxes"></i>
+                                        </span>
+                                        <div>
+                                            <strong>Component Stockout</strong>
+                                            <small>INV-056 · Warehouse B</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Inventory</td>
+                                <td>67%</td>
+                                <td>High</td>
+                                <td><span class="table-badge high">High</span></td>
+                                <td><span class="status-text open">Open</span></td>
+                            </tr>
+
+                            <tr data-severity="medium" data-category="geopolitical">
+                                <td>
+                                    <div class="risk-name">
+                                        <span class="table-icon purple-bg">
+                                            <i data-lucide="globe"></i>
+                                        </span>
+                                        <div>
+                                            <strong>Trade Policy Changes</strong>
+                                            <small>GEO-019 · Europe</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Geopolitical</td>
+                                <td>48%</td>
+                                <td>Moderate</td>
+                                <td><span class="table-badge medium">Medium</span></td>
+                                <td><span class="status-text monitoring">Monitoring</span></td>
+                            </tr>
+
+                            <tr data-severity="low" data-category="shipment">
+                                <td>
+                                    <div class="risk-name">
+                                        <span class="table-icon green-bg">
+                                            <i data-lucide="truck"></i>
+                                        </span>
+                                        <div>
+                                            <strong>Minor Transit Delay</strong>
+                                            <small>SHP-311 · Mumbai</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Shipment</td>
+                                <td>22%</td>
+                                <td>Low</td>
+                                <td><span class="table-badge low">Low</span></td>
+                                <td><span class="status-text resolved">Resolved</span></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <span id="resultCount">Showing 6 identified risks</span>
+                    <span>Sample risk assessment data</span>
+                </div>
+
+            </section>
+
+            <footer class="page-footer">
+                <span>© 2026 Syntrix Intelligence Platform</span>
+                <span>
+                    <i data-lucide="shield-check"></i>
+                    Risk monitoring dashboard
+                </span>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+    <i data-lucide="check-circle-2"></i>
+    <span id="toastMessage">Action completed</span>
+</div>
+
+<script src="js/risk-analysis.js"></script>
+<script>
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+</script>
+
+<script src="js/menu.js"></script>
+</body>
+</html>

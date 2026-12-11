@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syntrix | Main Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <script src="js/dashboard.js" defer></script>
+</head>
+<body>
+    <div id="syntrix-menu-container"></div>
+
+<div class="app-layout">
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-button" id="menuButton"
+                        aria-label="Open menu">☰</button>
+                <div>
+                    <div class="breadcrumb">Workspace / <span>Dashboard</span></div>
+                    <h2>Overview</h2>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="globalSearch"
+                           placeholder="Search shipments, suppliers...">
+                    <kbd>Ctrl K</kbd>
+                </div>
+
+                <button class="top-icon notification-button"
+                        id="notificationButton"
+                        aria-label="Notifications">
+                    ♧
+                    <span class="top-notification-dot"></span>
+                </button>
+
+                <div class="profile">
+                    <div class="profile-avatar">SA</div>
+                    <div class="profile-info">
+                        <strong>System Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                    <span class="profile-arrow">⌄</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD CONTENT -->
+        <section class="dashboard-content">
+
+            <div class="welcome-row">
+                <div>
+                    <p class="eyebrow">SUPPLY CHAIN INTELLIGENCE</p>
+                    <h1>Welcome back, <span>Admin</span></h1>
+                    <p class="welcome-subtitle">
+                        Here's what's happening across your supply chain today.
+                    </p>
+                </div>
+
+                <div class="date-display">
+                    <span class="date-icon">▦</span>
+                    <div>
+                        <small>Today</small>
+                        <strong id="currentDate">Loading date...</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI BANNER -->
+            <div class="ai-banner">
+                <div class="ai-banner-icon">✳</div>
+                <div class="ai-banner-text">
+                    <strong>Syntrix AI Intelligence is monitoring your supply chain</strong>
+                    <span>Predictive engines are analysing shipment, supplier, weather and news data.</span>
+                </div>
+                <div class="ai-live">
+                    <span class="status-dot"></span>
+                    LIVE MONITORING
+                </div>
+            </div>
+
+            <!-- OVERVIEW CARDS -->
+            <div class="section-heading">
+                <div>
+                    <h3>Supply Chain Overview</h3>
+                    <p>Key performance indicators</p>
+                </div>
+                <span class="live-label">
+                    <span class="status-dot"></span> Sample data
+                </span>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Total Shipments</span>
+                        <span class="stat-icon lime-icon">▣</span>
+                    </div>
+                    <div class="stat-value">1,284</div>
+                    <div class="stat-bottom">
+                        <span class="trend positive">↗ 12.8%</span>
+                        <span>vs last month</span>
+                    </div>
+                    <div class="stat-accent lime-accent"></div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Active Shipments</span>
+                        <span class="stat-icon blue-icon">⌖</span>
+                    </div>
+                    <div class="stat-value">846</div>
+                    <div class="stat-bottom">
+                        <span class="trend positive">↗ 8.4%</span>
+                        <span>vs last month</span>
+                    </div>
+                    <div class="stat-accent blue-accent"></div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">At-Risk Shipments</span>
+                        <span class="stat-icon yellow-icon">⚠</span>
+                    </div>
+                    <div class="stat-value">37</div>
+                    <div class="stat-bottom">
+                        <span class="trend negative">↑ 4.2%</span>
+                        <span>needs attention</span>
+                    </div>
+                    <div class="stat-accent yellow-accent"></div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">On-Time Delivery</span>
+                        <span class="stat-icon purple-icon">✓</span>
+                    </div>
+                    <div class="stat-value">94.8<span class="value-unit">%</span></div>
+                    <div class="stat-bottom">
+                        <span class="trend positive">↗ 2.6%</span>
+                        <span>vs last month</span>
+                    </div>
+                    <div class="stat-accent purple-accent"></div>
+                </article>
+
+            </div>
+
+            <!-- ANALYTICS -->
+            <div class="analytics-grid">
+
+                <section class="panel shipment-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Shipment Performance</h3>
+                            <p>Shipment activity over the last 7 months</p>
+                        </div>
+                        <select id="chartPeriod" class="dark-select"
+                                aria-label="Chart period">
+                            <option value="7">Last 7 months</option>
+                            <option value="6">Last 6 months</option>
+                            <option value="3">Last 3 months</option>
+                        </select>
+                    </div>
+
+                    <div class="chart-legend">
+                        <span><i class="legend-dot lime-dot"></i> Delivered</span>
+                        <span><i class="legend-dot blue-dot"></i> In Transit</span>
+                    </div>
+
+                    <div class="chart-area">
+                        <div class="y-axis">
+                            <span>800</span>
+                            <span>600</span>
+                            <span>400</span>
+                            <span>200</span>
+                            <span>0</span>
+                        </div>
+
+                        <div class="chart-main">
+                            <div class="chart-grid-lines">
+                                <span></span><span></span><span></span>
+                                <span></span><span></span>
+                            </div>
+
+                            <div class="bar-chart" id="barChart">
+                                <div class="bar-group">
+                                    <div class="bar-pair">
+                                        <div class="bar delivered" style="height:55%"></div>
+                                        <div class="bar transit" style="height:28%"></div>
+                                    </div>
+                                    <small>Jan</small>
+                                </div>
+
+                                <div class="bar-group">
+                                    <div class="bar-pair">
+                                        <div class="bar delivered" style="height:68%"></div>
+                                        <div class="bar transit" style="height:35%"></div>
+                                    </div>
+                                    <small>Feb</small>
+                                </div>
+
+                                <div class="bar-group">
+                                    <div class="bar-pair">
+                                        <div class="bar delivered" style="height:48%"></div>
+                                        <div class="bar transit" style="height:24%"></div>
+                                    </div>
+                                    <small>Mar</small>
+                                </div>
+
+                                <div class="bar-group">
+                                    <div class="bar-pair">
+                                        <div class="bar delivered" style="height:78%"></div>
+                                        <div class="bar transit" style="height:42%"></div>
+                                    </div>
+                                    <small>Apr</small>
+                                </div>
+
+                                <div class="bar-group">
+                                    <div class="bar-pair">
+                                        <div class="bar delivered" style="height:65%"></div>
+                                        <div class="bar transit" style="height:34%"></div>
+                                    </div>
+                                    <small>May</small>
+                                </div>
+
+                                <div class="bar-group">
+                                    <div class="bar-pair">
+                                        <div class="bar delivered" style="height:88%"></div>
+                                        <div class="bar transit" style="height:48%"></div>
+                                    </div>
+                                    <small>Jun</small>
+                                </div>
+
+                                <div class="bar-group">
+                                    <div class="bar-pair">
+                                        <div class="bar delivered" style="height:75%"></div>
+                                        <div class="bar transit" style="height:40%"></div>
+                                    </div>
+                                    <small>Jul</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- RISK OVERVIEW -->
+                <section class="panel risk-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Supply Chain Risk</h3>
+                            <p>Current risk distribution</p>
+                        </div>
+                        <span class="risk-menu">•••</span>
+                    </div>
+
+                    <div class="risk-chart-wrap">
+                        <div class="donut-chart">
+                            <div class="donut-inner">
+                                <strong>37</strong>
+                                <span>At risk</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="risk-details">
+                        <div class="risk-row">
+                            <span><i class="risk-key high-key"></i> High Risk</span>
+                            <strong>12 <small>32%</small></strong>
+                        </div>
+                        <div class="risk-row">
+                            <span><i class="risk-key medium-key"></i> Medium Risk</span>
+                            <strong>15 <small>41%</small></strong>
+                        </div>
+                        <div class="risk-row">
+                            <span><i class="risk-key low-key"></i> Low Risk</span>
+                            <strong>10 <small>27%</small></strong>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- SHIPMENTS AND ALERTS -->
+            <div class="lower-grid">
+
+                <section class="panel recent-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent Shipments</h3>
+                            <p>Latest shipment activities</p>
+                        </div>
+                        <a href="#" class="view-all">View all ↗</a>
+                    </div>
+
+                    <div class="table-scroll">
+                        <table class="shipment-table" id="shipmentTable">
+                            <thead>
+                                <tr>
+                                    <th>SHIPMENT ID</th>
+                                    <th>ROUTE</th>
+                                    <th>STATUS</th>
+                                    <th>DELIVERY</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>#SYN-2048</strong></td>
+                                    <td>Chennai → Mumbai</td>
+                                    <td><span class="table-status delivered-status">Delivered</span></td>
+                                    <td>08 Dec 2026</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>#SYN-2047</strong></td>
+                                    <td>Delhi → Chennai</td>
+                                    <td><span class="table-status transit-status">In Transit</span></td>
+                                    <td>10 Dec 2026</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>#SYN-2046</strong></td>
+                                    <td>Mumbai → Kolkata</td>
+                                    <td><span class="table-status risk-status">At Risk</span></td>
+                                    <td>12 Dec 2026</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>#SYN-2045</strong></td>
+                                    <td>Bengaluru → Delhi</td>
+                                    <td><span class="table-status transit-status">In Transit</span></td>
+                                    <td>11 Dec 2026</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>#SYN-2044</strong></td>
+                                    <td>Hyderabad → Pune</td>
+                                    <td><span class="table-status delayed-status">Delayed</span></td>
+                                    <td>14 Dec 2026</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- AI ALERTS -->
+                <section class="panel alerts-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>AI Intelligence Alerts</h3>
+                            <p>Important supply chain updates</p>
+                        </div>
+                        <span class="alert-count">3 NEW</span>
+                    </div>
+
+                    <div class="alert-list">
+
+                        <article class="alert-item high-alert">
+                            <div class="alert-symbol">⚠</div>
+                            <div class="alert-content">
+                                <div class="alert-title">
+                                    <strong>Shipment Delay Risk</strong>
+                                    <span class="priority high-priority">HIGH</span>
+                                </div>
+                                <p>Potential delay detected on Mumbai–Kolkata route.</p>
+                                <small>AI Disruption Prediction · 10 min ago</small>
+                            </div>
+                        </article>
+
+                        <article class="alert-item weather-alert">
+                            <div class="alert-symbol">☁</div>
+                            <div class="alert-content">
+                                <div class="alert-title">
+                                    <strong>Weather Warning</strong>
+                                    <span class="priority medium-priority">MEDIUM</span>
+                                </div>
+                                <p>Heavy rainfall may affect regional transportation.</p>
+                                <small>Weather Intelligence · 35 min ago</small>
+                            </div>
+                        </article>
+
+                        <article class="alert-item supplier-alert">
+                            <div class="alert-symbol">♙</div>
+                            <div class="alert-content">
+                                <div class="alert-title">
+                                    <strong>Supplier Performance</strong>
+                                    <span class="priority low-priority">LOW</span>
+                                </div>
+                                <p>Supplier delivery performance requires monitoring.</p>
+                                <small>Supplier Prediction · 1 hour ago</small>
+                            </div>
+                        </article>
+
+                    </div>
+
+                    <a href="#" class="all-alerts">View all notifications →</a>
+                </section>
+
+            </div>
+
+            <!-- QUICK ACTIONS -->
+            <section class="quick-actions-section">
+                <div class="section-heading">
+                    <div>
+                        <h3>Quick Actions</h3>
+                        <p>Access your important tools</p>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <a href="#" class="quick-action">
+                        <span class="quick-icon lime-icon">＋</span>
+                        <span>
+                            <strong>Add Shipment</strong>
+                            <small>Create a shipment record</small>
+                        </span>
+                        <b>↗</b>
+                    </a>
+
+                    <a href="#" class="quick-action">
+                        <span class="quick-icon purple-icon">✳</span>
+                        <span>
+                            <strong>Run AI Prediction</strong>
+                            <small>Analyse disruption risks</small>
+                        </span>
+                        <b>↗</b>
+                    </a>
+
+                    <a href="#" class="quick-action">
+                        <span class="quick-icon blue-icon">▤</span>
+                        <span>
+                            <strong>View Inventory</strong>
+                            <small>Check stock availability</small>
+                        </span>
+                        <b>↗</b>
+                    </a>
+                </div>
+            </section>
+
+            <footer class="page-footer">
+                <span>© 2026 Syntrix AI Supply Chain Intelligence Platform</span>
+                <span>Designed for smarter supply chain decisions.</span>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<script src="js/menu.js"></script>
+</body>
+</html>

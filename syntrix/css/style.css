@@ -1,0 +1,1220 @@
+
+/* ==========================================
+   SYNTRIX LOGIN - FUTURISTIC DESIGN V2
+   Black 60% | Blue 23% | Lime 12%
+   Purple 3% | Yellow 2%
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --black: #080D16;
+    --black2: #0D1523;
+    --panel: #111C2D;
+    --blue: #246BFD;
+    --blue-light: #4A8CFF;
+    --lime: #B5E61D;
+    --purple: #8957E5;
+    --yellow: #FFD43B;
+    --white: #F5F7FC;
+    --text: #A2AEC1;
+    --muted: #728198;
+    --border: rgba(255,255,255,0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+}
+
+button, input {
+    font: inherit;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* BACKGROUND */
+
+.background-effects {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.background-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+}
+
+.glow-blue {
+    width: 480px;
+    height: 480px;
+    background: rgba(36,107,253,0.13);
+    top: 10%;
+    left: 10%;
+}
+
+.glow-purple {
+    width: 350px;
+    height: 350px;
+    background: rgba(137,87,229,0.08);
+    bottom: 0;
+    right: 5%;
+}
+
+.grid-background {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+
+/* PAGE */
+
+.page-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1500px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 0 6%;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* HEADER */
+
+.top-header {
+    height: 95px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo-area {
+    display: inline-flex;
+    align-items: center;
+    min-width: 60px;
+    min-height: 45px;
+}
+
+.logo-image {
+    width: 250px;
+    height: 250px;
+    object-fit: contain;
+    display: block;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.online-indicator,
+.footer-indicator span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 12px var(--lime);
+}
+
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 5%;
+    padding: 40px 0;
+}
+
+
+/* HERO SECTION */
+
+.hero-section {
+    width: 100%;
+    max-width: 650px;
+}
+
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 13px;
+    border: 1px solid rgba(181,230,29,0.2);
+    border-radius: 30px;
+    background: rgba(181,230,29,0.045);
+    color: var(--lime);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.tag-star {
+    font-size: 13px;
+}
+
+.hero-section h1 {
+    max-width: 570px;
+    margin-top: 27px;
+    font-size: clamp(39px, 4.2vw, 61px);
+    line-height: 1.16;
+    letter-spacing: -2.8px;
+    font-weight: 800;
+}
+
+.blue-text {
+    display: block;
+    color: var(--blue-light);
+    text-shadow: 0 0 35px rgba(36,107,253,0.24);
+}
+
+.hero-description {
+    max-width: 465px;
+    margin-top: 18px;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* 3D GLOBE SCENE */
+
+.globe-scene {
+    position: relative;
+    width: 100%;
+    max-width: 570px;
+    height: 365px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.scene-light {
+    position: absolute;
+    width: 290px;
+    height: 290px;
+    background: rgba(36,107,253,0.2);
+    border-radius: 50%;
+    filter: blur(75px);
+}
+
+.globe-shadow {
+    position: absolute;
+    bottom: 42px;
+    width: 270px;
+    height: 45px;
+    background: rgba(36,107,253,0.16);
+    filter: blur(25px);
+    border-radius: 50%;
+}
+
+.globe-system {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform-style: preserve-3d;
+    animation: globeFloat 7s ease-in-out infinite;
+}
+
+.planet {
+    position: relative;
+    width: 205px;
+    height: 205px;
+    border-radius: 50%;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 30% 25%,
+            #75A9FF 0%,
+            #246BFD 25%,
+            #12418F 52%,
+            #07142B 85%);
+    box-shadow:
+        inset -24px -20px 35px rgba(0,0,0,0.8),
+        inset 10px 10px 30px rgba(255,255,255,0.2),
+        0 0 35px rgba(36,107,253,0.42);
+    transform: rotate(-15deg);
+}
+
+.planet::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(
+        115deg,
+        transparent 30%,
+        rgba(0,0,0,0.05) 50%,
+        rgba(0,0,0,0.8) 100%
+    );
+    pointer-events: none;
+}
+
+.planet-surface {
+    position: absolute;
+    inset: 0;
+    opacity: 0.25;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 20px,
+            rgba(130,190,255,0.4) 21px,
+            transparent 22px
+        );
+}
+
+.planet-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 25px,
+            rgba(150,200,255,0.25) 26px,
+            transparent 27px
+        );
+}
+
+.continent {
+    position: absolute;
+    background: linear-gradient(140deg, #B5E61D, #5A9C42);
+    opacity: 0.85;
+    filter: drop-shadow(0 0 5px rgba(181,230,29,0.5));
+}
+
+.continent-one {
+    width: 53px;
+    height: 68px;
+    top: 35px;
+    left: 50px;
+    border-radius: 45% 35% 60% 30%;
+    transform: rotate(25deg);
+    clip-path: polygon(20% 0, 80% 12%, 100% 45%, 75% 70%, 80% 100%, 40% 80%, 0 40%);
+}
+
+.continent-two {
+    width: 39px;
+    height: 66px;
+    top: 107px;
+    left: 104px;
+    border-radius: 45%;
+    transform: rotate(-20deg);
+    clip-path: polygon(20% 0, 80% 15%, 100% 55%, 50% 100%, 10% 70%, 0 25%);
+}
+
+.continent-three {
+    width: 48px;
+    height: 38px;
+    top: 52px;
+    left: 133px;
+    border-radius: 40%;
+    transform: rotate(30deg);
+    clip-path: polygon(10% 0, 100% 10%, 80% 80%, 45% 100%, 0 45%);
+}
+
+.planet-route {
+    position: absolute;
+    z-index: 2;
+    width: 115px;
+    height: 60px;
+    border: 2px dashed var(--lime);
+    border-color: var(--lime) transparent transparent transparent;
+    border-radius: 50%;
+    transform: rotate(25deg);
+}
+
+.route-one {
+    top: 74px;
+    left: 25px;
+}
+
+.route-two {
+    top: 100px;
+    left: 85px;
+    transform: rotate(-30deg);
+    border-top-color: var(--yellow);
+}
+
+
+/* GLOBE ORBITS */
+
+.globe-ring {
+    position: absolute;
+    border: 1px solid rgba(80,155,255,0.45);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.ring-outer {
+    width: 315px;
+    height: 125px;
+    transform: rotate(-30deg);
+    animation: orbit 13s linear infinite;
+}
+
+.ring-middle {
+    width: 300px;
+    height: 170px;
+    transform: rotate(45deg);
+    border-color: rgba(181,230,29,0.35);
+    animation: orbit 17s linear infinite reverse;
+}
+
+.ring-inner {
+    width: 245px;
+    height: 260px;
+    transform: rotate(70deg);
+    border-color: rgba(137,87,229,0.35);
+}
+
+.map-point {
+    position: absolute;
+    z-index: 3;
+    width: 8px;
+    height: 8px;
+    background: var(--lime);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--lime);
+    animation: pointPulse 2s infinite;
+}
+
+.point-one {
+    top: 53px;
+    left: 80px;
+}
+
+.point-two {
+    top: 120px;
+    left: 143px;
+    background: var(--yellow);
+    box-shadow: 0 0 12px var(--yellow);
+}
+
+.point-three {
+    top: 150px;
+    left: 75px;
+}
+
+.point-four {
+    top: 76px;
+    left: 165px;
+    background: var(--purple);
+    box-shadow: 0 0 12px var(--purple);
+}
+
+
+/* ORBITING ICONS */
+
+.orbit-object {
+    position: absolute;
+    z-index: 4;
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(18,32,52,0.95);
+    border: 1px solid rgba(100,160,255,0.4);
+    color: var(--lime);
+    box-shadow: 0 5px 25px rgba(0,0,0,0.35);
+    font-size: 20px;
+}
+
+.object-one {
+    top: 12px;
+    right: 27px;
+    animation: iconFloat 5s infinite;
+}
+
+.object-two {
+    bottom: 15px;
+    left: 16px;
+    animation: iconFloat 6s infinite -2s;
+    color: var(--yellow);
+}
+
+.object-three {
+    bottom: 35px;
+    right: 5px;
+    animation: iconFloat 5s infinite -3s;
+    color: var(--blue-light);
+}
+
+.object-four {
+    top: 30px;
+    left: 10px;
+    animation: iconFloat 7s infinite -1s;
+    color: var(--purple);
+}
+
+
+/* FLOATING INFO CARDS */
+
+.info-card {
+    position: absolute;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 11px;
+    background: rgba(15,25,42,0.88);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+    animation: cardFloat 5s ease-in-out infinite;
+}
+
+.info-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    font-size: 19px;
+}
+
+.shipment-icon {
+    color: var(--blue-light);
+    background: rgba(36,107,253,0.16);
+}
+
+.ai-icon {
+    color: var(--lime);
+    background: rgba(181,230,29,0.12);
+}
+
+.route-icon {
+    color: var(--purple);
+    background: rgba(137,87,229,0.15);
+}
+
+.info-content small {
+    display: block;
+    color: var(--muted);
+    font-size: 7px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.info-content strong {
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.card-status {
+    width: 7px;
+    height: 7px;
+    background: var(--lime);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--lime);
+}
+
+.card-shipment {
+    top: 12px;
+    right: 0;
+}
+
+.card-ai {
+    bottom: 30px;
+    left: -12px;
+    animation-delay: -2s;
+}
+
+.card-route {
+    bottom: 8px;
+    right: -8px;
+    animation-delay: -3s;
+}
+
+
+/* PLATFORM FEATURES */
+
+.platform-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 0;
+}
+
+.platform-feature {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+}
+
+.feature-icon {
+    font-size: 18px;
+    color: var(--lime);
+}
+
+.platform-feature strong {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.platform-feature small {
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+
+/* LOGIN SECTION */
+
+.login-section {
+    width: 100%;
+    max-width: 460px;
+    justify-self: end;
+}
+
+.login-card {
+    position: relative;
+    padding: 39px;
+    border-radius: 19px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: linear-gradient(
+        145deg,
+        rgba(20,34,55,0.95),
+        rgba(12,20,33,0.96)
+    );
+    box-shadow:
+        0 25px 80px rgba(0,0,0,0.42),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.login-card::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--blue),
+        var(--lime),
+        transparent
+    );
+    opacity: 0.9;
+}
+
+.login-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.login-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(36,107,253,0.14);
+    border: 1px solid rgba(36,107,253,0.25);
+}
+
+.login-icon svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: var(--blue-light);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.secure-label {
+    color: var(--lime);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.login-card h2 {
+    font-size: 31px;
+    letter-spacing: -1.3px;
+}
+
+.login-description {
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 9px;
+    margin-bottom: 31px;
+}
+
+
+/* FORM FIELDS */
+
+.form-group {
+    margin-bottom: 21px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.field-container {
+    height: 51px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.11);
+    background: var(--black2);
+    color-scheme: dark;
+    transition: 0.3s;
+}
+
+.field-container:focus-within {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(36,107,253,0.11);
+}
+
+.field-container.invalid {
+    border-color: #FF7373;
+}
+
+.field-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: #8191A8;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.field-container input {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--white);
+    caret-color: var(--white);
+    font-size: 11px;
+}
+
+/* Cover the background painted by the browser for autofilled values. */
+.field-container input:is(:autofill, :-webkit-autofill) {
+    box-shadow: inset 0 0 0 100px var(--black2);
+    -webkit-text-fill-color: var(--white);
+}
+
+.field-container input::placeholder {
+    color: #6E7D93;
+}
+
+.password-button {
+    flex-shrink: 0;
+    display: flex;
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.password-button svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: #8191A8;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.password-button:hover svg {
+    stroke: var(--lime);
+}
+
+.error-message {
+    display: block;
+    color: #FF7373;
+    font-size: 10px;
+    margin-top: 6px;
+    min-height: 0;
+}
+
+
+/* REMEMBER AND FORGOT */
+
+.login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 4px 0 25px;
+}
+
+.remember-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text);
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.remember-label input {
+    position: absolute;
+    opacity: 0;
+}
+
+.checkmark {
+    width: 15px;
+    height: 15px;
+    display: inline-block;
+    border: 1px solid #66768D;
+    border-radius: 4px;
+}
+
+.remember-label input:checked + .checkmark {
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.remember-label input:checked + .checkmark::after {
+    content: "✓";
+    display: block;
+    text-align: center;
+    line-height: 14px;
+    color: white;
+    font-size: 11px;
+}
+
+.login-options a {
+    color: var(--blue-light);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.login-options a:hover,
+.register-area a:hover {
+    color: var(--lime);
+}
+
+
+/* LOGIN BUTTON */
+
+.submit-button {
+    position: relative;
+    width: 100%;
+    height: 53px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(110deg, #246BFD, #347DFF);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(36,107,253,0.23);
+    transition: 0.3s ease;
+}
+
+.submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(36,107,253,0.4);
+}
+
+.submit-button:active {
+    transform: translateY(0);
+}
+
+.submit-button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.button-arrow {
+    position: absolute;
+    right: 18px;
+    font-size: 20px;
+}
+
+.form-message {
+    min-height: 15px;
+    margin-top: 12px;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.form-message.success {
+    color: var(--lime);
+}
+
+.form-message.error {
+    color: #FF7373;
+}
+
+
+/* REGISTER */
+
+.register-area {
+    text-align: center;
+    padding-top: 26px;
+    margin-top: 23px;
+    border-top: 1px solid var(--border);
+    font-size: 10px;
+    color: var(--text);
+}
+
+.register-area a {
+    color: var(--blue-light);
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+
+/* SECURITY */
+
+.security-information {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 8px;
+}
+
+.security-check {
+    color: var(--lime);
+    font-size: 12px;
+}
+
+.security-separator {
+    color: var(--purple);
+}
+
+
+/* FOOTER */
+
+.login-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.login-footer a:hover {
+    color: var(--white);
+}
+
+.bottom-footer {
+    height: 55px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: 1.3px;
+}
+
+.footer-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--lime);
+}
+
+
+/* ANIMATIONS */
+
+@keyframes globeFloat {
+    0%, 100% {
+        transform: translateY(0) rotateY(-8deg);
+    }
+    50% {
+        transform: translateY(-13px) rotateY(8deg);
+    }
+}
+
+@keyframes orbit {
+    from {
+        rotate: 0deg;
+    }
+    to {
+        rotate: 360deg;
+    }
+}
+
+@keyframes cardFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+@keyframes iconFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+    50% {
+        transform: translateY(-12px) rotate(8deg);
+    }
+}
+
+@keyframes pointPulse {
+    0%, 100% {
+        opacity: 0.6;
+        box-shadow: 0 0 5px var(--lime);
+    }
+    50% {
+        opacity: 1;
+        box-shadow: 0 0 17px var(--lime);
+    }
+}
+
+
+/* RESPONSIVE TABLETS */
+
+@media (max-width: 1050px) {
+
+    .page-container {
+        padding: 0 4%;
+    }
+
+    .main-content {
+        grid-template-columns: 1fr 0.9fr;
+        gap: 3%;
+    }
+
+    .hero-section h1 {
+        font-size: 44px;
+    }
+
+    .globe-scene {
+        height: 320px;
+    }
+
+    .globe-system {
+        transform: scale(0.85);
+    }
+
+    .login-card {
+        padding: 28px;
+    }
+
+    .platform-features {
+        gap: 8px;
+    }
+}
+
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 760px) {
+
+    .page-container {
+        padding: 0 6%;
+    }
+
+    .top-header {
+        height: 75px;
+    }
+
+    .main-content {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 25px;
+        padding: 45px 0;
+    }
+
+    .hero-section {
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .hero-section h1 {
+        font-size: 43px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+    .globe-scene {
+        margin: auto;
+        height: 330px;
+    }
+
+    .globe-system {
+        transform: scale(0.9);
+    }
+
+    .login-section {
+        max-width: 500px;
+        align-self: center;
+    }
+
+    .login-card {
+        padding: 35px;
+    }
+
+    .bottom-footer {
+        font-size: 7px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .page-container {
+        padding: 0 5%;
+    }
+
+    .system-status {
+        font-size: 7px;
+    }
+
+    .logo-image {
+        width: 52px;
+        height: 52px;
+    }
+
+    .hero-tag {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .hero-section h1 {
+        font-size: 37px;
+        letter-spacing: -1.8px;
+    }
+
+    .globe-scene {
+        height: 285px;
+    }
+
+    .globe-system {
+        transform: scale(0.78);
+    }
+
+    .info-card {
+        padding: 9px;
+        gap: 7px;
+    }
+
+    .info-content small {
+        font-size: 6px;
+    }
+
+    .info-content strong {
+        font-size: 8px;
+    }
+
+    .card-ai {
+        left: -4px;
+    }
+
+    .card-route {
+        right: -4px;
+    }
+
+    .platform-features {
+        gap: 8px;
+    }
+
+    .platform-feature {
+        gap: 5px;
+    }
+
+    .platform-feature strong {
+        font-size: 9px;
+    }
+
+    .platform-feature small {
+        font-size: 7px;
+    }
+
+    .login-card {
+        padding: 25px 20px;
+    }
+
+    .login-card h2 {
+        font-size: 27px;
+    }
+
+    .login-footer {
+        gap: 8px;
+    }
+
+    .bottom-footer {
+        height: 60px;
+        font-size: 6px;
+        letter-spacing: 0.6px;
+    }
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}

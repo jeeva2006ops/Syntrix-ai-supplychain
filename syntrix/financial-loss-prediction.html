@@ -1,0 +1,734 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Loss Prediction | Syntrix</title>
+
+    <link rel="stylesheet" href="css/financial-loss-prediction.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div id="syntrix-menu-container"></div>
+
+<div class="app-container">
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <div class="breadcrumb">
+                        AI INTELLIGENCE / FINANCIAL PREDICTION
+                    </div>
+
+                    <h2>Financial Loss Prediction</h2>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="live-status">
+                    <span class="status-dot"></span>
+                    AI ENGINE ACTIVE
+                </div>
+
+                <button class="icon-button"
+                    onclick="showToast('No new notifications.')">
+                    <i data-lucide="bell"></i>
+                    <span class="bell-dot"></span>
+                </button>
+
+                <div class="top-avatar">SA</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+
+            <!-- INTRO -->
+            <div class="page-intro">
+
+                <div>
+
+                    <div class="eyebrow">
+                        <i data-lucide="sparkles"></i>
+                        FINANCIAL INTELLIGENCE ENGINE
+                    </div>
+
+                    <h1>Predict financial risks. <span>Protect your profits.</span></h1>
+
+                    <p>
+                        Identify potential financial losses before they happen.
+                        Analyze supply chain risks, forecast disruption costs
+                        and discover opportunities to protect your business.
+                    </p>
+
+                </div>
+
+                <button class="primary-button" id="predictBtn">
+                    <i data-lucide="brain-circuit"></i>
+                    Run Loss Prediction
+                </button>
+
+            </div>
+
+
+            <!-- KPI CARDS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Predicted Financial Loss</span>
+
+                        <div class="stat-icon red-icon">
+                            <i data-lucide="trending-down"></i>
+                        </div>
+                    </div>
+
+                    <h2>₹12.85L</h2>
+
+                    <div class="stat-footer">
+                        <span class="negative">+8.4%</span>
+                        <span>vs last month</span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Current Financial Exposure</span>
+
+                        <div class="stat-icon yellow-icon">
+                            <i data-lucide="wallet"></i>
+                        </div>
+                    </div>
+
+                    <h2>₹18.40L</h2>
+
+                    <div class="stat-footer">
+                        <span class="warning-text">Under monitoring</span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Potential Loss Prevented</span>
+
+                        <div class="stat-icon lime-icon">
+                            <i data-lucide="shield-check"></i>
+                        </div>
+                    </div>
+
+                    <h2>₹8.45L</h2>
+
+                    <div class="stat-footer">
+                        <span class="positive">+18.2%</span>
+                        <span>vs last month</span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Estimated Recovery Cost</span>
+
+                        <div class="stat-icon purple-icon">
+                            <i data-lucide="calculator"></i>
+                        </div>
+                    </div>
+
+                    <h2>₹3.25L</h2>
+
+                    <div class="stat-footer">
+                        <span class="positive">Within budget</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- AI ENGINE BANNER -->
+            <div class="engine-banner">
+
+                <div class="engine-left">
+
+                    <div class="engine-symbol">
+                        <i data-lucide="brain-circuit"></i>
+                    </div>
+
+                    <div>
+
+                        <span class="engine-label">
+                            SYNTRIX AI FINANCIAL ENGINE
+                        </span>
+
+                        <h3>Predictive Financial Risk Intelligence</h3>
+
+                        <p>
+                            Analyzing shipment, supplier, inventory and
+                            transportation data to estimate financial impact.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="engine-right">
+
+                    <div class="engine-indicator">
+                        <span class="status-dot"></span>
+                        OPERATIONAL
+                    </div>
+
+                    <div class="engine-detail">
+                        <span>Prediction confidence</span>
+                        <strong id="confidenceValue">94.2%</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MAIN ANALYTICS -->
+            <div class="section-header">
+
+                <div>
+                    <h2>Financial Loss Analytics</h2>
+                    <p>Understand where financial risks are coming from.</p>
+                </div>
+
+                <div class="period-selector">
+                    <select id="periodSelect">
+                        <option value="6">Last 6 Months</option>
+                        <option value="3">Last 3 Months</option>
+                        <option value="12">Last 12 Months</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- CHARTS -->
+            <div class="charts-grid">
+
+                <!-- LOSS FORECAST -->
+                <div class="panel forecast-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Financial Loss Forecast</h3>
+                            <p>Historical and predicted financial losses</p>
+                        </div>
+
+                        <div class="chart-legend">
+                            <span>
+                                <i class="legend-dot red-dot"></i>
+                                Historical
+                            </span>
+
+                            <span>
+                                <i class="legend-dot lime-dot"></i>
+                                Predicted
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="forecast-summary">
+
+                        <div>
+                            <span>Expected Total Loss</span>
+                            <strong>₹12.85L</strong>
+                        </div>
+
+                        <div>
+                            <span>Forecast Period</span>
+                            <strong>Next 6 Months</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="chart-wrapper">
+                        <canvas id="lossForecastChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <!-- LOSS BREAKDOWN -->
+                <div class="panel breakdown-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Loss Distribution</h3>
+                            <p>Financial exposure by risk category</p>
+                        </div>
+
+                        <i data-lucide="chart-pie" class="panel-icon"></i>
+
+                    </div>
+
+                    <div class="donut-container">
+
+                        <div class="donut-chart">
+
+                            <div class="donut-inner">
+                                <strong>₹12.85L</strong>
+                                <span>Total Predicted</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="breakdown-list">
+
+                        <div class="breakdown-row">
+                            <div class="breakdown-label">
+                                <span class="legend-dot red-dot"></span>
+                                <span>Shipment Delays</span>
+                            </div>
+                            <strong>₹4.50L</strong>
+                        </div>
+
+                        <div class="breakdown-row">
+                            <div class="breakdown-label">
+                                <span class="legend-dot blue-dot"></span>
+                                <span>Supplier Failures</span>
+                            </div>
+                            <strong>₹3.20L</strong>
+                        </div>
+
+                        <div class="breakdown-row">
+                            <div class="breakdown-label">
+                                <span class="legend-dot purple-dot"></span>
+                                <span>Inventory Shortages</span>
+                            </div>
+                            <strong>₹2.85L</strong>
+                        </div>
+
+                        <div class="breakdown-row">
+                            <div class="breakdown-label">
+                                <span class="legend-dot yellow-dot"></span>
+                                <span>Weather & Transport</span>
+                            </div>
+                            <strong>₹2.30L</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RISK TABLE -->
+            <div class="section-header risk-section-header">
+
+                <div>
+                    <h2>Highest Financial Risk Exposure</h2>
+                    <p>Shipments and suppliers with significant potential losses.</p>
+                </div>
+
+                <div class="table-search">
+                    <i data-lucide="search"></i>
+                    <input
+                        type="text"
+                        id="riskSearch"
+                        placeholder="Search risks..."
+                    >
+                </div>
+
+            </div>
+
+
+            <div class="panel table-panel">
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ENTITY ID</th>
+                                <th>RISK CATEGORY</th>
+                                <th>POTENTIAL LOSS</th>
+                                <th>PROBABILITY</th>
+                                <th>RISK LEVEL</th>
+                                <th>AI CONFIDENCE</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="riskTableBody">
+
+                            <tr data-risk="shipment delays">
+                                <td><strong>SH-2048</strong></td>
+                                <td>Shipment Delay</td>
+                                <td class="loss-value">₹3,20,000</td>
+                                <td>87%</td>
+                                <td><span class="risk-badge critical">Critical</span></td>
+                                <td>96.4%</td>
+                                <td>
+                                    <button class="table-action" data-risk-id="SH-2048">
+                                        View <i data-lucide="arrow-up-right"></i>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-risk="supplier failure">
+                                <td><strong>SUP-1024</strong></td>
+                                <td>Supplier Failure</td>
+                                <td class="loss-value">₹2,85,000</td>
+                                <td>79%</td>
+                                <td><span class="risk-badge critical">Critical</span></td>
+                                <td>93.7%</td>
+                                <td>
+                                    <button class="table-action" data-risk-id="SUP-1024">
+                                        View <i data-lucide="arrow-up-right"></i>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-risk="inventory shortage">
+                                <td><strong>WH-CHN-01</strong></td>
+                                <td>Inventory Shortage</td>
+                                <td class="loss-value">₹2,10,000</td>
+                                <td>68%</td>
+                                <td><span class="risk-badge high">High</span></td>
+                                <td>89.6%</td>
+                                <td>
+                                    <button class="table-action" data-risk-id="WH-CHN-01">
+                                        View <i data-lucide="arrow-up-right"></i>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-risk="transport disruption">
+                                <td><strong>SH-2091</strong></td>
+                                <td>Transport Disruption</td>
+                                <td class="loss-value">₹1,75,000</td>
+                                <td>61%</td>
+                                <td><span class="risk-badge high">High</span></td>
+                                <td>91.2%</td>
+                                <td>
+                                    <button class="table-action" data-risk-id="SH-2091">
+                                        View <i data-lucide="arrow-up-right"></i>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-risk="weather disruption">
+                                <td><strong>SH-2156</strong></td>
+                                <td>Weather Disruption</td>
+                                <td class="loss-value">₹1,25,000</td>
+                                <td>48%</td>
+                                <td><span class="risk-badge medium">Medium</span></td>
+                                <td>87.5%</td>
+                                <td>
+                                    <button class="table-action" data-risk-id="SH-2156">
+                                        View <i data-lucide="arrow-up-right"></i>
+                                    </button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <div class="empty-table" id="emptyTable">
+                        No matching financial risks found.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- AI MITIGATION INSIGHTS -->
+            <div class="section-header insight-heading">
+
+                <div>
+                    <h2>AI Financial Mitigation Insights</h2>
+                    <p>Suggested actions to reduce potential financial losses.</p>
+                </div>
+
+            </div>
+
+
+            <div class="insights-grid">
+
+                <div class="insight-card">
+
+                    <div class="insight-top">
+                        <div class="strategy-icon red-icon">
+                            <i data-lucide="route"></i>
+                        </div>
+
+                        <span class="insight-priority critical">
+                            HIGH IMPACT
+                        </span>
+                    </div>
+
+                    <h3>Optimize High-Risk Shipping Routes</h3>
+
+                    <p>
+                        Redirect shipments affected by congestion and
+                        select alternative routes to reduce delay penalties.
+                    </p>
+
+                    <div class="insight-saving">
+                        <span>Potential Loss Reduction</span>
+                        <strong>₹2.40L</strong>
+                    </div>
+
+                    <button class="insight-button" data-insight="route">
+                        View Action Plan
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+
+                </div>
+
+
+                <div class="insight-card">
+
+                    <div class="insight-top">
+                        <div class="strategy-icon purple-icon">
+                            <i data-lucide="factory"></i>
+                        </div>
+
+                        <span class="insight-priority critical">
+                            HIGH IMPACT
+                        </span>
+                    </div>
+
+                    <h3>Activate Backup Suppliers</h3>
+
+                    <p>
+                        Reduce dependency on high-risk suppliers by
+                        activating verified alternative suppliers.
+                    </p>
+
+                    <div class="insight-saving">
+                        <span>Potential Loss Reduction</span>
+                        <strong>₹1.85L</strong>
+                    </div>
+
+                    <button class="insight-button" data-insight="supplier">
+                        View Action Plan
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+
+                </div>
+
+
+                <div class="insight-card">
+
+                    <div class="insight-top">
+                        <div class="strategy-icon blue-icon">
+                            <i data-lucide="boxes"></i>
+                        </div>
+
+                        <span class="insight-priority medium">
+                            MEDIUM IMPACT
+                        </span>
+                    </div>
+
+                    <h3>Improve Inventory Allocation</h3>
+
+                    <p>
+                        Redistribute available stock across warehouses
+                        to prevent stockouts and emergency purchasing.
+                    </p>
+
+                    <div class="insight-saving">
+                        <span>Potential Loss Reduction</span>
+                        <strong>₹1.25L</strong>
+                    </div>
+
+                    <button class="insight-button" data-insight="inventory">
+                        View Action Plan
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- FINANCIAL SUMMARY -->
+            <div class="financial-summary panel">
+
+                <div class="summary-heading">
+                    <div>
+                        <span class="engine-label">FINANCIAL OVERVIEW</span>
+                        <h3>Loss Prevention Summary</h3>
+                    </div>
+
+                    <div class="summary-icon">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                </div>
+
+                <div class="summary-grid">
+
+                    <div class="summary-item">
+                        <span>Total Predicted Loss</span>
+                        <strong class="text-red">₹12.85L</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Potential Loss Prevented</span>
+                        <strong class="text-lime">₹8.45L</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Recovery Expenses</span>
+                        <strong>₹3.25L</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Estimated Net Exposure</span>
+                        <strong class="text-yellow">₹4.40L</strong>
+                    </div>
+
+                </div>
+
+                <div class="summary-note">
+                    <i data-lucide="info"></i>
+                    These values are illustrative estimates. Actual financial
+                    impact depends on implemented recovery actions and
+                    verified operational data.
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <footer class="page-footer">
+
+                <span>© 2026 Syntrix AI. All rights reserved.</span>
+
+                <span>
+                    <span class="status-dot"></span>
+                    Financial Intelligence Engine Active
+                </span>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="detailModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="eyebrow">AI FINANCIAL RISK REPORT</span>
+                <h2 id="modalTitle">Financial Risk Details</h2>
+            </div>
+
+            <button class="close-modal" id="closeModal">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <p class="modal-description" id="modalDescription"></p>
+
+        <div class="modal-financial-grid">
+
+            <div>
+                <span>Potential Financial Loss</span>
+                <strong id="modalLoss">₹3,20,000</strong>
+            </div>
+
+            <div>
+                <span>Disruption Probability</span>
+                <strong id="modalProbability">87%</strong>
+            </div>
+
+        </div>
+
+        <h4>Recommended Mitigation Actions</h4>
+
+        <div id="modalActions" class="modal-steps"></div>
+
+        <div class="modal-note">
+            <i data-lucide="info"></i>
+            AI predictions are estimates. Verify the information
+            before making financial or operational decisions.
+        </div>
+
+        <div class="modal-footer">
+            <button class="outline-button" id="cancelModal">
+                Close
+            </button>
+
+            <button class="primary-button" id="modalApprove">
+                <i data-lucide="check-circle"></i>
+                Mark as Reviewed
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+
+    <i data-lucide="check-circle"></i>
+
+    <span id="toastMessage">
+        Action completed successfully.
+    </span>
+
+</div>
+
+
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="js/financial-loss-prediction.js"></script>
+
+<script src="js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipment Tracking | Syntrix</title>
+    <link rel="stylesheet" href="css/shipment-tracking.css">
+    <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+    <div id="syntrix-menu-container"></div>
+
+<div class="app-shell">
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div>
+                    <div class="breadcrumb">Workspace <span>/</span> Operations <span>/</span> Tracking</div>
+                    <h1>Shipment Details & Tracking</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="live-status"><span class="status-dot"></span> Tracking active</div>
+                <button class="icon-button" id="notificationButton" aria-label="Notifications">♧</button>
+                <div class="profile">
+                    <div class="avatar">A</div>
+                    <div>
+                        <strong>Admin User</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-content">
+
+            <!-- PAGE INTRO -->
+            <section class="page-intro">
+                <div>
+                    <div class="eyebrow"><span></span> LOGISTICS VISIBILITY</div>
+                    <h2>Track your shipment <span>journey.</span></h2>
+                    <p>Follow shipment movement, review tracking events, and monitor delivery progress.</p>
+                </div>
+                <div class="intro-badge"><span class="status-dot"></span> Monitoring workspace</div>
+            </section>
+
+            <!-- SEARCH -->
+            <section class="tracking-search">
+                <div class="search-icon">⌕</div>
+                <div class="search-field">
+                    <label for="shipmentSearch">TRACK A SHIPMENT</label>
+                    <input type="text" id="shipmentSearch" placeholder="Enter shipment ID, e.g. SYN-1001">
+                </div>
+                <button class="track-button" id="trackButton">Track shipment <span>→</span></button>
+            </section>
+
+            <div class="search-hint" id="searchHint">
+                Demo shipment IDs: SYN-1001, SYN-1002, SYN-1003
+            </div>
+
+            <!-- SHIPMENT SUMMARY -->
+            <section class="shipment-summary">
+                <div class="summary-main">
+                    <div class="summary-id">
+                        <span class="summary-label">CURRENT SHIPMENT</span>
+                        <span class="shipment-code" id="shipmentCode">SYN-1001</span>
+                        <span class="status-badge" id="shipmentStatus">In Transit</span>
+                    </div>
+                    <h2 id="shipmentProduct">Electronic Components</h2>
+                    <p id="shipmentSupplier">Supplied by TechSource Ltd.</p>
+                </div>
+
+                <div class="summary-delivery">
+                    <div class="delivery-label">EXPECTED DELIVERY</div>
+                    <strong id="expectedDelivery">12 Dec 2026</strong>
+                    <span id="deliveryMessage">Estimated arrival date</span>
+                </div>
+
+                <div class="summary-progress">
+                    <div class="progress-heading">
+                        <span>Journey progress</span>
+                        <strong id="progressPercentage">65%</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <small id="progressDescription">Shipment is moving towards its destination.</small>
+                </div>
+            </section>
+
+            <!-- MAIN GRID -->
+            <section class="tracking-grid">
+
+                <!-- LEFT COLUMN -->
+                <div class="left-column">
+
+                    <!-- ROUTE VISUAL -->
+                    <section class="panel route-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <div class="section-kicker">ROUTE VISUALIZATION</div>
+                                <h3>Shipment journey</h3>
+                                <p>Origin to final destination</p>
+                            </div>
+                            <span class="map-label"><span></span> Route overview</span>
+                        </div>
+
+                        <div class="route-map" id="routeMap">
+                            <div class="map-grid"></div>
+                            <div class="map-orbit orbit-one"></div>
+                            <div class="map-orbit orbit-two"></div>
+
+                            <svg class="route-svg" viewBox="0 0 700 270" preserveAspectRatio="none" aria-hidden="true">
+                                <path class="route-base" d="M75 185 C170 55, 230 235, 340 125 S510 40, 625 90"/>
+                                <path class="route-active" id="routeActive" d="M75 185 C170 55, 230 235, 340 125 S510 40, 625 90"/>
+                            </svg>
+
+                            <div class="map-point origin-point">
+                                <span class="map-pin">⌂</span>
+                                <div><small>ORIGIN</small><strong id="originName">Chennai</strong></div>
+                            </div>
+
+                            <div class="map-point current-point" id="currentPoint">
+                                <span class="current-pulse"></span>
+                                <span class="map-pin">➤</span>
+                                <div><small>CURRENT LOCATION</small><strong id="currentLocation">Bengaluru</strong></div>
+                            </div>
+
+                            <div class="map-point destination-point">
+                                <span class="map-pin">▣</span>
+                                <div><small>DESTINATION</small><strong id="destinationName">Mumbai</strong></div>
+                            </div>
+
+                            <div class="map-caption">ILLUSTRATIVE ROUTE · NOT LIVE GPS</div>
+                        </div>
+
+                        <div class="route-legend">
+                            <span><i class="legend-origin"></i> Origin</span>
+                            <span><i class="legend-current"></i> Current checkpoint</span>
+                            <span><i class="legend-destination"></i> Destination</span>
+                        </div>
+                    </section>
+
+                    <!-- TIMELINE -->
+                    <section class="panel timeline-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <div class="section-kicker">MOVEMENT HISTORY</div>
+                                <h3>Tracking timeline</h3>
+                                <p>Shipment events and delivery updates</p>
+                            </div>
+                            <span class="event-count" id="eventCount">4 EVENTS</span>
+                        </div>
+
+                        <div class="timeline" id="timeline"></div>
+                    </section>
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div class="right-column">
+
+                    <!-- QUICK FACTS -->
+                    <section class="panel facts-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <div class="section-kicker">SHIPMENT OVERVIEW</div>
+                                <h3>Shipment information</h3>
+                            </div>
+                            <span class="facts-icon">▤</span>
+                        </div>
+
+                        <div class="facts-list" id="factsList"></div>
+                    </section>
+
+                    <!-- TRANSPORT -->
+                    <section class="panel transport-panel">
+                        <div class="section-kicker">TRANSPORT DETAILS</div>
+                        <h3>Delivery logistics</h3>
+
+                        <div class="transport-card">
+                            <div class="transport-icon" id="transportIcon">✈</div>
+                            <div>
+                                <small>TRANSPORT METHOD</small>
+                                <strong id="transportName">Air Freight</strong>
+                            </div>
+                        </div>
+
+                        <div class="transport-detail">
+                            <span>Priority level</span>
+                            <strong id="priorityValue">High</strong>
+                        </div>
+                        <div class="transport-detail">
+                            <span>Supplier</span>
+                            <strong id="supplierValue">TechSource Ltd.</strong>
+                        </div>
+                        <div class="transport-detail">
+                            <span>Tracking reference</span>
+                            <strong id="trackingReference">TRK-1001</strong>
+                        </div>
+                    </section>
+
+                    <!-- INTELLIGENCE NOTE -->
+                    <section class="intelligence-card">
+                        <div class="intelligence-top">
+                            <span class="ai-icon">✳</span>
+                            <span>SY NTRIX INTELLIGENCE</span>
+                        </div>
+                        <h3>Shipment visibility</h3>
+                        <p id="intelligenceMessage">
+                            This shipment is currently in transit. Continue monitoring its delivery progress.
+                        </p>
+                        <div class="intelligence-footer">
+                            <span class="ai-dot"></span> Demo tracking insight
+                        </div>
+                    </section>
+
+                </div>
+            </section>
+
+            <footer class="page-footer">
+                <span>© 2026 Syntrix · Supply Chain Intelligence</span>
+                <span>Shipment Details & Tracking <b>•</b> Demo data</span>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/shipment-tracking.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>
